@@ -8,9 +8,9 @@ script `.jsx` que, corrido no After Effects, cria a composição completa, já
 animada. Daí em diante continua-se no After Effects como em qualquer outra
 composição.
 
-| ![Right view](docs/03-manuals/right-view-screenshots/pose-3.png) | ![Left view](docs/03-manuals/left-view-screenshots/pose-3.png) | ![Front view](docs/03-manuals/front-view-screenshots/pose-3.png) |
-|:---:|:---:|:---:|
-| Right view | Left view | Front view |
+| ![Right view](docs/03-manuals/right-view-screenshots/pose-3.png) | ![Left view](docs/03-manuals/left-view-screenshots/pose-3.png) | ![Front view](docs/03-manuals/front-view-screenshots/pose-3.png) | ![Back view](docs/03-manuals/back-view-screenshots/pose-3.png) |
+|:---:|:---:|:---:|:---:|
+| Right view | Left view | Front view | Back view |
 
 ## Porquê
 
@@ -28,7 +28,7 @@ expressões.
 ## Vistas
 
 Os nomes são os das vistas ortográficas de um programa 3D: dizem que lado do
-boneco está virado para a câmara. As três têm o mesmo ciclo de 6 s e podem
+boneco está virado para a câmara. As quatro têm o mesmo ciclo de 6 s e podem
 cortar-se umas para as outras a meio.
 
 | Vista | O que se vê | Script | Manual | Estado |
@@ -36,6 +36,7 @@ cortar-se umas para as outras a meio.
 | Right view | De perfil, virado para a direita; o braço que fuma do lado de cá | [`src/right-view/`](src/right-view/) | [`right-view.md`](docs/03-manuals/right-view.md) | ✅ desde a v0.2.0 |
 | Left view | De perfil, virado para a esquerda; o braço que fuma do lado de lá | [`src/left-view/`](src/left-view/) | [`left-view.md`](docs/03-manuals/left-view.md) | ✅ desde a v0.4.0 |
 | Front view | De frente; o cigarro ao canto da boca | [`src/front-view/`](src/front-view/) | [`front-view.md`](docs/03-manuals/front-view.md) | ✅ desde a v0.3.0 |
+| Back view | De costas; a mão desaparece atrás da cabeça | [`src/back-view/`](src/back-view/) | [`back-view.md`](docs/03-manuals/back-view.md) | ✅ desde a v0.5.0 |
 
 Todas validadas fora do After Effects; nenhuma corrida ainda no After Effects
 — ver o [plano de aceitação](docs/05-testing/plans/after-effects-acceptance.md).

@@ -27,3 +27,4 @@ altera os scripts. É a fonte do `LEIA-ME.pdf` do pacote de entrega.
 | [right-view.md](right-view.md) | Quem anima no After Effects · Right view | 2026-12-11 (v0.2.0) |
 | [left-view.md](left-view.md) | Quem anima no After Effects · Left view | 2026-12-11 (v0.4.0) |
 | [front-view.md](front-view.md) | Quem anima no After Effects · Front view | 2026-12-11 (v0.3.0) |
+| [back-view.md](back-view.md) | Quem anima no After Effects · Back view | 2026-12-11 (v0.5.0) |

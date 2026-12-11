@@ -12,6 +12,16 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [0.5.0] — 2026-12-11
+
+### Adicionado
+- **Back view:** o boneco de costas. A mão desaparece atrás da cabeça, a
+  ponta acesa espreita ao lado e o fumo sobe por trás dela. Validado fora do
+  After Effects; ainda não foi corrido no After Effects.
+- Manual da Back view.
+
+---
+
 ## [0.4.0] — 2026-12-11
 
 ### Adicionado
