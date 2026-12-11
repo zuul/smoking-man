@@ -1,0 +1,28 @@
+{
+  "name": "smoking-man",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Animações de um boneco a fumar para After Effects, geradas por script.",
+  "license": "MIT",
+  "author": "Salustiano Silva",
+  "homepage": "https://github.com/zuul/smoking-man#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zuul/smoking-man.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zuul/smoking-man/issues"
+  },
+  "scripts": {
+    "check": "node scripts/check.js",
+    "build": "node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "marked": "^18.4.1",
+    "puppeteer-core": "^26.1.0"
+  }
+}

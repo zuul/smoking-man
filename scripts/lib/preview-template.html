@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Pré-visualização</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #ddd; font: 14px system-ui, sans-serif; }
+  #stage { display: block; width: 100vw; height: calc(100vh - 48px); }
+  #bar { height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; box-sizing: border-box; }
+  #bar input { flex: 1; }
+  #bar span { font-variant-numeric: tabular-nums; min-width: 6em; text-align: right; }
+  body.capture #bar { display: none; }
+  body.capture #stage { height: 100vh; }
+</style>
+</head>
+<body>
+<svg id="stage" preserveAspectRatio="xMidYMid meet"></svg>
+<div id="bar">
+  <button id="play">Pausa</button>
+  <input id="scrub" type="range" min="0" step="0.04" aria-label="Tempo">
+  <span id="clock">0,00 s</span>
+</div>
+<script>
+// Gerado a partir do .jsx pelo scripts/build.js: as formas e as expressões são
+// as mesmas que o script cria no After Effects, avaliadas aqui frame a frame.
+// Parâmetros do endereço: ?t=2.8 fixa um instante (para capturas);
+// &crop=x,y,largura,altura mostra só essa zona da composição.
+const SCENE = /*SCENE*/null;
+
+/*RENDER*/
+
+const svg = document.getElementById('stage');
+const params = new URLSearchParams(location.search);
+const crop = params.get('crop');
+svg.setAttribute('viewBox', crop ? crop.split(',').join(' ') : `0 0 ${SCENE.w} ${SCENE.h}`);
+document.title = 'Pré-visualização — ' + SCENE.name;
+
+function renderFrame(t) {
+  svg.innerHTML = renderScene(SCENE, t, 'scene');
+}
+
+const scrub = document.getElementById('scrub'), clock = document.getElementById('clock'), play = document.getElementById('play');
+scrub.max = SCENE.dur;
+function show(t) {
+  t = Math.floor(t * SCENE.fps + 1e-6) / SCENE.fps; // como no AE: só nos frames
+  renderFrame(t);
+  scrub.value = t;
+  clock.textContent = t.toFixed(2).replace('.', ',') + ' s';
+}
+
+const fixed = params.get('t');
+if (fixed !== null) {
+  document.body.classList.add('capture');
+  show(parseFloat(fixed));
+} else {
+  let playing = true, start = performance.now(), offset = 0;
+  const tick = (now) => {
+    if (playing) show((offset + (now - start) / 1000) % SCENE.dur);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  play.onclick = () => {
+    playing = !playing;
+    play.textContent = playing ? 'Pausa' : 'Tocar';
+    if (playing) { offset = parseFloat(scrub.value); start = performance.now(); }
+  };
+  scrub.oninput = () => { playing = false; play.textContent = 'Tocar'; show(parseFloat(scrub.value)); };
+}
+</script>
+</body>
+</html>

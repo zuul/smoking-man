@@ -1,0 +1,26 @@
+# EditorConfig — convenções de formatação do repositório smoking-man
+# https://editorconfig.org
+#
+# Existe para que um editor novo — ou um colaborador novo — não desalinhe
+# ficheiros nem estrague a codificação dos scripts. Deve refletir o que o
+# código já faz; se divergir, corrige-se aqui, não no código todo de uma vez.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Scripts do After Effects: UTF-8 **com BOM**, senão o ExtendScript lê mal os
+# acentos; e 4 espaços, como estão escritos.
+[*.jsx]
+charset = utf-8-bom
+indent_size = 4
+
+# Markdown: dois espaços no fim de linha são quebra de linha significativa.
+[*.md]
+trim_trailing_whitespace = false

@@ -1,0 +1,21 @@
+# 06-releases — Notas de versão
+
+O que foi entregue em cada versão, e como se volta atrás. Uma nota por
+versão, `vX.Y.Z.md`, a partir do modelo
+[`template-release-notes.md`](template-release-notes.md).
+
+## Regras
+
+Uma nota de versão indica: **data**, **novidades** em linguagem de quem
+anima, **correções**, **alterações de comportamento**, **instruções de
+atualização** e **compatibilidade** (versão do After Effects, motor de
+expressões, plugins, estado do teste no After Effects real).
+
+A nota e a tag Git criam-se juntas. O `CHANGELOG.md` é o registo contínuo;
+isto é o que acompanha cada entrega.
+
+## Índice
+
+| Versão | Data | Destaque |
+|---|---|---|
+| [v0.1.0](v0.1.0.md) | 2026-12-11 | Estrutura base: validação, pacote de entrega e documentação, ainda sem vistas |

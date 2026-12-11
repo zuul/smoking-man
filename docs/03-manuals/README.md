@@ -1,0 +1,25 @@
+# 03-manuals — Manuais de utilizador
+
+Um manual por vista, para quem **anima** no After Effects, não para quem
+altera os scripts. É a fonte do `LEIA-ME.pdf` do pacote de entrega.
+
+## Conteúdo aceite
+
+- Um manual por vista, `<vista>.md`, em Markdown simples: o `npm run build`
+  converte-o em PDF.
+- Capturas em sub-pasta com o nome do manual, `<vista>-screenshots/`, geradas
+  pelo build a partir do próprio script — não se editam à mão.
+
+## Regras
+
+- **Linguagem de quem anima.** Menus e propriedades como aparecem no After
+  Effects, sem termos internos das ferramentas.
+- **Mudar o script de uma vista obriga a rever o manual dela** antes de dar a
+  tarefa por concluída.
+- Se não tiveres a certeza de que cobriste tudo, **di-lo explicitamente** em vez
+  de marcar o manual como revisto.
+- Zero dados reais nas capturas.
+
+## Índice
+
+Ainda nenhum.

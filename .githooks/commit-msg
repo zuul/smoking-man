@@ -1,0 +1,33 @@
+#!/bin/sh
+# commit-msg — faz cumprir a regra de autoria do CONTRIBUTING.md, §2.
+#
+# Cada commit tem como autor quem o escreveu, e uma co-autoria entre pessoas
+# declara-se com Co-Authored-By. O que este hook recusa são os créditos
+# automáticos de ferramentas (assistentes de IA, bots), que vários programas
+# acrescentam sozinhos — por isso a regra está aqui, e não só escrita.
+#
+# Ativar (uma vez por clone):   git config core.hooksPath .githooks
+# Pré-requisitos: sh e grep. Seguro repetir: só lê a mensagem.
+
+msg_file="$1"
+
+# Ignora linhas de comentário do próprio editor de commit.
+body=$(grep -v '^#' "$msg_file")
+
+fail() {
+	echo "✖ commit recusado — regra de autoria (CONTRIBUTING.md, §2)" >&2
+	echo "  $1" >&2
+	echo >&2
+	echo "  Ferramentas não são autores: retira o crédito e volta a fazer o commit." >&2
+	exit 1
+}
+
+TOOLS='claude|anthropic|copilot|cursor|chatgpt|openai|gemini|codeium|tabnine|aider|devin|\[bot\]|bot@'
+
+echo "$body" | grep -iE '^[[:space:]]*Co-Authored-By:' | grep -qiE "$TOOLS" \
+	&& fail 'encontrado um «Co-Authored-By:» de uma ferramenta.'
+
+echo "$body" | grep -qiE 'generated with|gerado (com|por) .*(claude|copilot|cursor|chatgpt|gemini)' \
+	&& fail 'encontrado um rodapé de geração automática.'
+
+exit 0

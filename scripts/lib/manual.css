@@ -1,0 +1,35 @@
+/* manual.css — aspeto do manual em PDF (LEIA-ME.pdf), gerado pelo
+   scripts/build.js a partir do Markdown em docs/03-manuals/. */
+@page { size: A4; margin: 18mm; }
+:root { --ink: #1d2127; --muted: #5b6370; --rule: #d9dde3; --tint: #f4f5f7; --accent: #c8501a; }
+html { font-family: "Inter", "Noto Sans", "Ubuntu", "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.5; color: var(--ink); }
+body { margin: 0; }
+
+h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 2mm; letter-spacing: -0.01em; }
+h1 + p { font-size: 11.5pt; color: var(--muted); margin: 0 0 1mm; }
+h1 + p + p { font-size: 8.5pt; color: var(--muted); margin: 0 0 7mm; padding-bottom: 4mm; border-bottom: 2px solid var(--ink); }
+h1 + p + p strong { font-weight: 600; }
+h2 { font-size: 13pt; margin: 7mm 0 2.5mm; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 4.5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5.5mm; }
+li { margin-bottom: 1mm; }
+code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: var(--tint); padding: 0.2mm 1mm; border-radius: 1mm; }
+a { color: inherit; text-decoration: none; }
+
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.5mm 1.6mm 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--ink); }
+tr { break-inside: avoid; }
+td:first-child { white-space: nowrap; }
+td:first-child code { white-space: nowrap; }
+
+/* A tabela das poses: imagens no cabeçalho, legendas por baixo. */
+table:has(img) { table-layout: fixed; margin: 3mm 0 4mm; }
+th:has(img) { border: 0; padding: 0 1.5mm; text-transform: none; }
+th img { width: 100%; display: block; border-radius: 1.5mm; }
+table:has(img) td { border: 0; padding: 1.2mm 1.5mm 0; font-size: 8.5pt; color: var(--muted); white-space: normal; text-align: center; }
+table:has(img) td strong { color: var(--ink); }
+
+blockquote { background: var(--tint); border-left: 3px solid var(--accent); padding: 2.5mm 3.5mm; margin: 2mm 0 3mm; break-inside: avoid; }
+blockquote p:last-child { margin-bottom: 0; }

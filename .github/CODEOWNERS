@@ -1,0 +1,15 @@
+# CODEOWNERS — smoking-man
+#
+# Autoria e responsabilidade são de uma só pessoa (ver AUTHORS e CONTRIBUTING.md,
+# §2). Esta regra existe para que qualquer PR peça revisão automaticamente, não
+# para distribuir trabalho por equipas que não existem.
+
+*                    @zuul
+
+# Decisões de arquitetura: imutáveis depois de aceites.
+/docs/01-architecture/decisions/  @zuul
+
+# Ficheiros base do repositório.
+/LICENSE             @zuul
+/AUTHORS             @zuul
+/CONTRIBUTING.md     @zuul

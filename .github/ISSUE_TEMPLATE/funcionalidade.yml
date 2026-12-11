@@ -1,0 +1,25 @@
+name: Ideia
+description: Uma vista nova, um movimento novo, ou algo que devia funcionar de outra maneira
+labels: ["funcionalidade"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema resolve
+      description: O que hoje não se consegue fazer, ou custa demasiado, com os scripts.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: O que passaria a ser possível, na perspetiva de quem anima.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: E porque foram postas de lado. Se a decisão for estrutural, isto vira um ADR.

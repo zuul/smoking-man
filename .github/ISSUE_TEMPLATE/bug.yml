@@ -1,0 +1,43 @@
+name: Erro
+description: Um script que dá erro no After Effects, ou um resultado diferente do manual
+labels: ["bug"]
+body:
+  - type: input
+    id: vista
+    attributes:
+      label: Vista e versão
+      description: Ex.: Front view, v0.3.0 (está no CHANGELOG e no manual).
+    validations:
+      required: true
+
+  - type: input
+    id: after-effects
+    attributes:
+      label: Versão do After Effects e sistema
+      description: Ex.: After Effects 2025 (25.1) em Windows 11.
+    validations:
+      required: true
+
+  - type: textarea
+    id: real
+    attributes:
+      label: O que acontece
+      description: A mensagem de erro, com o número da linha, ou o que se vê de diferente. Uma captura ajuda.
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que devia acontecer
+      description: Segundo o manual ou a pré-visualização.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir
+      description: Passos numerados, a partir de um projeto novo.
+    validations:
+      required: true

@@ -1,0 +1,31 @@
+# ── Finais de linha ─────────────────────────────────────────────────
+# Todo o repositório é LF. `eol=lf` impede que um clone em Windows converta
+# para CRLF e transforme o próximo commit num diff de ficheiro inteiro. O
+# After Effects lê os .jsx com LF sem problema, em Windows e em macOS.
+* text=auto eol=lf
+
+# ── Texto ───────────────────────────────────────────────────────────
+# Os .jsx são UTF-8 com BOM (ver o .editorconfig); o Git guarda o BOM tal
+# como está.
+*.jsx           text
+*.js            text
+*.json          text
+*.md            text diff=markdown
+*.html          text diff=html
+*.css           text diff=css
+*.yml           text
+.editorconfig   text
+.gitattributes  text
+.gitignore      text
+
+# ── Binários (nunca fazer diff nem merge automático) ────────────────
+# As poses dos manuais, os PDF do pacote e, se alguém os forçar para dentro,
+# os projetos do After Effects.
+*.png   binary
+*.pdf   binary
+*.aep   binary
+
+# ── Estatísticas de linguagem do GitHub ─────────────────────────────
+# Documentação não conta como código.
+docs/**  linguist-documentation
+*.md     linguist-documentation

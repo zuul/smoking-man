@@ -1,0 +1,29 @@
+# Cada entrada leva um comentário com o porquê. Um .gitignore sem porquês
+# transforma-se, ao fim de um ano, em regras que ninguém se atreve a remover.
+
+# ── Dependências e artefactos de build (regeneráveis) ───────────────
+/node_modules/
+*.log
+
+# Pacotes de entrega gerados pelo `npm run build` (script, pré-visualização e
+# PDF): regeneram-se a partir de src/ e docs/, e entregam-se fora do Git.
+/dist/
+
+# ── After Effects ───────────────────────────────────────────────────
+# Os projetos de quem anima, e as cópias automáticas do AE, não fazem parte
+# do repositório: o que se versiona é o script que gera a composição.
+*.aep
+*.aepx
+Adobe After Effects Auto-Save/
+
+# ── Sistema operativo e editores ────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*~
+/.idea/
+/.vscode/
+/.fleet/
+/.nova/
+/.zed/
+/.cursor/

@@ -1,0 +1,43 @@
+# AUTHORS — smoking-man
+
+**Última atualização:** 2026-12-11 (contribuições abertas)
+
+Copyright (C) 2026 Salustiano Silva. Distribuído sob a licença MIT — ver
+[`LICENSE`](LICENSE).
+
+Neste repositório, **titularidade e autoria são coisas distintas**:
+
+- **Titular do copyright:** Salustiano Silva — projeto pessoal, sem cliente.
+- **Autoria:** quem escreveu, linha a linha, o que aqui está.
+
+
+## Autores
+
+| Autor | Contacto | Período | Âmbito |
+|---|---|---|---|
+| Salustiano Silva | 1417381+zuul@users.noreply.github.com | 2026– | Autor do projeto |
+
+
+## Contribuidores
+
+Quem contribuiu com algo que se usa no projeto. Cada commit mantém o seu
+autor; a regra está em [`CONTRIBUTING.md`, §2](CONTRIBUTING.md#2-autoria).
+
+| Nome | Contribuição | Desde |
+|---|---|---|
+
+Ainda nenhum.
+
+
+## Conteúdo e dependências de terceiros
+
+Nada disto é da autoria do projeto nem é distribuído com ele; fica listado
+porque o projeto depende dele, e cada item tem a sua própria licença.
+
+| O quê | Origem | Como é usado | Licença / termos |
+|---|---|---|---|
+| Adobe After Effects | Adobe | Corre os scripts `.jsx` e renderiza as animações; não faz parte do repositório | Proprietária (Adobe) |
+| acorn | npm | Valida a sintaxe ES3 dos scripts e ES5 das expressões (`npm run check`) | MIT |
+| marked | npm | Converte os manuais de Markdown para HTML, para o PDF do pacote | MIT |
+| puppeteer-core | npm | Controla o Chromium instalado para as capturas e o PDF do pacote | Apache-2.0 |
+| Chromium ou Google Chrome | instalado no sistema | Renderiza a pré-visualização, as capturas e o PDF | BSD-3-Clause (Chromium) |

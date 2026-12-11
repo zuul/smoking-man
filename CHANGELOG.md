@@ -1,0 +1,38 @@
+# Changelog
+
+Todas as alterações relevantes deste projeto ficam registadas neste ficheiro.
+
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
+o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+<!-- Se o versionamento NÃO for semântico (ex.: snapshots congelados), dizê-lo
+     aqui, no topo, e apontar para o ADR que o decidiu. -->
+
+## [Não publicado]
+
+---
+
+## [0.1.0] — 2026-12-11
+
+### Adicionado
+- Pré-visualização de cada vista no browser, gerada a partir do próprio script.
+- `npm run check`: valida os scripts fora do After Effects.
+- `npm run build`: gera o pacote de entrega de uma vista (script,
+  pré-visualização e manual em PDF).
+- Estrutura do repositório: documentação, convenções e regras de
+  contribuição. Cada commit mantém o seu autor; só os créditos automáticos de
+  ferramentas (assistentes de IA, bots) são recusados, pelo hook de autoria.
+- Como obter o projeto (clonar do GitHub ou descarregar o ZIP), no README e
+  no guia de instalação.
+
+<!--
+Regras deste ficheiro:
+
+- A entrada escreve-se **no mesmo commit** que a alteração, não numa passagem
+  posterior. Reconstruir um changelog a posteriori custa um dia e produz datas
+  aproximadas.
+- Escrever para quem usa, não para quem programa: o que passou a ser possível,
+  não que classe mudou.
+- Uma release cria uma tag **e** uma nota em `docs/06-releases/vX.Y.Z.md`.
+- Datas em ISO (YYYY-MM-DD).
+-->
