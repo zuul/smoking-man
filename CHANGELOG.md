@@ -12,6 +12,22 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [0.3.0] — 2026-12-11
+
+### Adicionado
+- **Front view:** script para o After Effects que cria a composição do boneco
+  de frente a fumar, sincronizada com a Right view (mesmo ciclo de 6 s). O
+  braço direito leva o cigarro ao canto da boca, com o cotovelo a vir para a
+  frente; a baforada sai para o lado. Validado fora do After Effects; ainda
+  não foi corrido no After Effects.
+- Manual da Front view.
+
+### Alterado
+- `npm run check` valida também braços feitos por poses, sem comprimentos
+  fixos: a verificação dos comprimentos só se aplica quando o rig os fixa.
+
+---
+
 ## [0.2.0] — 2026-12-11
 
 ### Adicionado

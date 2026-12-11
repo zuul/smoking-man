@@ -33,7 +33,8 @@ for (const view of views) {
       console.log(`    camadas (topo primeiro): ${report.layers.join(' | ')}`);
       console.log(`    ${report.expressions} expressões, ${report.evaluations} avaliações, todas válidas`);
       if (report.rig) {
-        console.log(`    rig: braço ${report.rig.armSegments.join(' + ')} px sem deformar; filtro nos lábios (erro ${report.rig.filterMissPx.toFixed(4)} px)`);
+        const arm = report.rig.armSegments ? `braço ${report.rig.armSegments.join(' + ')} px sem deformar` : 'braço por poses';
+        console.log(`    rig: ${arm}; filtro nos lábios (erro ${report.rig.filterMissPx.toFixed(4)} px)`);
       }
     } catch (err) {
       failed = true;

@@ -63,6 +63,16 @@ cotovelo pela lei dos cossenos, com os comprimentos do braço e do antebraço
 fixos. Um só caminho, em vez de três camadas ligadas por *parent*, evita
 costuras no cotovelo.
 
+#### 3.2.1. De frente: braço por poses
+
+Na Front view, o braço que leva o cigarro à boca aponta para quem vê, e por
+isso encurta no ecrã: com comprimentos fixos, a cinemática inversa abria o
+cotovelo para o lado, como uma asa. Ali, o caminho continua a ser um só
+(ombro, cotovelo, mão), mas o cotovelo e a mão **interpolam entre duas
+poses** — repouso e boca —, cada um no seu arco, com a mesma aceleração. A
+mão continua presa aos dedos que seguram o cigarro, e o filtro continua a cair
+exatamente nos lábios. Os comprimentos variam de propósito: é o encurtamento.
+
 ### 3.3. Cigarro, brasa e fumo
 
 O cigarro segue os dedos e roda entre o ângulo de repouso e o da boca; o
@@ -86,6 +96,12 @@ boneco está virado para a câmara.
 | Vista | Braço que fuma | O que fica atrás do corpo |
 |---|---|---|
 | Right view | Cinemática inversa | O braço esquerdo |
+| Front view | Poses (§3.2.1) | Nada |
+
+Cada script é autónomo
+([ADR 0001](decisions/0001-script-generated-animation-with-expressions.md)):
+os construtores e a biblioteca das expressões repetem-se em cada `.jsx`, e uma
+mudança que deva valer para as duas vistas faz-se nos dois scripts.
 
 ## 4. Validação e pacote
 

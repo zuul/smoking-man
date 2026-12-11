@@ -155,7 +155,9 @@ function firstPathExpression(prop) {
 // O bloco comum de todas as expressões é tudo menos a última linha.
 const libraryOf = (expression) => expression.slice(0, expression.lastIndexOf('\n'));
 
-// Invariantes do rig de braço com cigarro, quando a composição o tem.
+// Invariantes do rig de braço com cigarro, quando a composição o tem. Os
+// comprimentos do braço só se verificam quando o rig os fixa (L1 e L2, na
+// cinemática inversa); de frente, o braço encurta de propósito.
 function checkRig(comp, evaluate) {
   const arm = comp.layers.find((l) => l.name === 'Braço direito');
   const cigarette = comp.layers.find((l) => l.name === 'Cigarro');
@@ -165,18 +167,21 @@ function checkRig(comp, evaluate) {
   const paperExpr = paper && firstPathExpression(paper);
   if (!armExpr || !paperExpr) throw new Error('Rig incompleto: falta o caminho do braço ou o do papel do cigarro.');
 
-  const [L1, L2, T2, T3, LB] = evaluate(libraryOf(armExpr) + '\n[L1,L2,T2,T3,LB];', 0);
+  const fixed = (name) => `typeof ${name}==='undefined'?null:${name}`;
+  const [L1, L2, T2, T3, LB] = evaluate(libraryOf(armExpr) + `\n[${fixed('L1')},${fixed('L2')},T2,T3,LB];`, 0);
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  let worst = 0;
-  for (let f = 0; f <= comp.duration * comp.fps; f++) {
-    const [S, E, H] = evaluate(armExpr, f / comp.fps).vertices;
-    worst = Math.max(worst, Math.abs(dist(S, E) - L1), Math.abs(dist(E, H) - L2));
+  if (L1 !== null && L2 !== null) {
+    let worst = 0;
+    for (let f = 0; f <= comp.duration * comp.fps; f++) {
+      const [S, E, H] = evaluate(armExpr, f / comp.fps).vertices;
+      worst = Math.max(worst, Math.abs(dist(S, E) - L1), Math.abs(dist(E, H) - L2));
+    }
+    if (worst > 1e-6) throw new Error(`Os segmentos do braço mudam de comprimento (até ${worst.toFixed(3)} px).`);
   }
-  if (worst > 1e-6) throw new Error(`Os segmentos do braço mudam de comprimento (até ${worst.toFixed(3)} px).`);
   const filter = evaluate(paperExpr, (T2 + T3) / 2).vertices[0];
   const miss = dist(filter, LB);
   if (miss > 0.01) throw new Error(`O filtro fica a ${miss.toFixed(2)} px dos lábios a meio da fumaça.`);
-  return { armSegments: [L1, L2], filterMissPx: miss };
+  return { armSegments: L1 !== null && L2 !== null ? [L1, L2] : null, filterMissPx: miss };
 }
 
 // Validação completa; lança um erro ao primeiro problema.

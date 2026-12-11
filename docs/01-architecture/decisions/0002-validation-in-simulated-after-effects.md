@@ -63,3 +63,11 @@ A validação não substitui o After Effects. Enquanto um script não tiver sido
 corrido no After Effects real, o manual e as notas de versão dessa vista
 dizem-no. O plano dessa verificação está em
 [`docs/05-testing/plans/`](../../05-testing/plans/README.md).
+
+## Aditamento — 2026-12-11
+
+Com a Front view, o braço passou a poder ser feito por poses, sem
+comprimentos fixos (ver a [visão geral, §3.2.1](../overview.md)). A
+verificação de que os segmentos não mudam de comprimento corre agora só
+quando o rig os fixa (`L1` e `L2`, na cinemática inversa); a do filtro nos
+lábios corre sempre. A decisão não muda.
