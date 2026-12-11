@@ -1,0 +1,52 @@
+# pages.yml — publica a visualização das quatro vistas no GitHub Pages.
+#
+# Corre quando se envia uma tag de versão (v*) e, à mão, em Actions › Pages ›
+# Run workflow. Valida os scripts (npm run check), gera a página
+# (npm run overview) e publica-a como página inicial do site do projeto.
+#
+# Pré-requisitos, uma vez por repositório: Settings › Pages › Source =
+# GitHub Actions; e, em Settings › Environments › github-pages, permitir as
+# tags v* (por omissão, o ambiente só aceita a branch principal).
+# Ambientes: o site do projeto no GitHub Pages; não mexe no repositório.
+# Idempotente: sim — cada corrida substitui o site inteiro.
+name: Pages
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run overview
+      - name: Página inicial do site
+        run: mkdir -p dist/site && cp dist/vistas.html dist/site/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/site
+      - id: publicar
+        uses: actions/deploy-pages@v5

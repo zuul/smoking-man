@@ -75,3 +75,24 @@ npm run build -- right-view --destino <pasta>
 **Verificação:** a última linha diz `✔ pacote copiado para <pasta>`, e a
 pasta tem os três ficheiros. Seguro repetir: substitui os três ficheiros e
 não mexe em mais nada da pasta.
+
+### 5. Gerar a visualização das quatro vistas
+
+```bash
+npm run overview
+npm run overview -- --destino <pasta>   # e copia-a para <pasta>
+```
+
+**Verificação:** `✔ 4 vistas validadas` e `dist/vistas.html`, que se abre no
+browser: as quatro vistas a tocar sincronizadas, com as fases do ciclo por
+baixo e os detalhes de cada uma no botão **i**. Num ecrã estreito fica uma
+vista de cada vez, escolhida nos separadores. Falha se as
+vistas não tiverem todas o mesmo ciclo. Seguro repetir: reescreve a página.
+
+**No GitHub Pages:** a mesma página é o site do projeto,
+<https://zuul.github.io/smoking-man/>. Publica-se sozinha quando se envia uma
+tag de versão para o GitHub, pelo workflow
+[`pages.yml`](../../.github/workflows/pages.yml), que corre o `npm run check`
+e o `npm run overview`. Uma vez por repositório: Settings › Pages › Source =
+GitHub Actions e, em Settings › Environments › github-pages, permitir as tags
+`v*`.

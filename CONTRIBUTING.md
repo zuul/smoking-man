@@ -108,8 +108,9 @@ purga-se o histórico remoto e rodam-se as credenciais expostas).
 - **Expressões puras:** só usam `time`, `createPath` e o bloco comum que o
   script lhes antepõe. Sintaxe compatível com ES5, para correrem nos dois
   motores de expressões.
-- **Cada vista tem o seu `view.json`** — título, script, manual, instantes
-  das poses e recorte —, que o `npm run build` lê.
+- **Cada vista tem o seu `view.json`** — ordem, nome e resumo (para a
+  visualização das quatro), título, script, manual, instantes das poses e
+  recorte —, que o `npm run build` e o `npm run overview` leem.
 
 ### 4.2. Ferramentas (`scripts/`)
 

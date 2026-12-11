@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoking Man — as quatro vistas</title>
+<meta name="description" content="Um boneco a fumar, animado no After Effects por scripts: as quatro vistas a tocar no browser, sincronizadas, com as mesmas formas e expressões de cada script.">
+<style>
+  :root {
+    --bg: #15171b; --panel: #1e2228; --ink: #e8eaed; --muted: #9ba2ac; --rule: #343a43;
+    --accent: #f0a030; --accent-soft: #3a2f1d; --tip: #0d0f12;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font: inherit; color: inherit; }
+  header { padding: 22px 28px 6px; }
+  h1 { font-size: 20px; margin: 0 0 4px; font-weight: 650; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); max-width: 70ch; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: #ffc069; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 0; font-size: 13px; }
+  .links:empty { display: none; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+  /* ── Vistas: 4 lado a lado, 2×2, ou uma de cada vez ─────────────── */
+  main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 16px 28px 8px; }
+  .view { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  .stage { display: flex; justify-content: center; }
+  /* --fit: altura que deixa as vistas, as legendas e os controlos caberem no ecrã */
+  .stage svg { display: block; width: min(100%, calc(var(--fit, 100vh) * var(--w) / var(--h))); aspect-ratio: var(--w) / var(--h); }
+  .caption { position: relative; padding: 10px 46px 12px 12px; }
+  .caption b { display: block; font-size: 15px; }
+  .caption span { color: var(--muted); font-size: 13px; }
+  .info {
+    position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; padding: 0;
+    border-radius: 50%; border: 1px solid #5b6370; background: transparent;
+    font: italic 600 14px/26px Georgia, serif; cursor: help;
+  }
+  .info:hover, .info:focus-visible, .info[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); outline: none; }
+
+  .tabs { display: none; gap: 6px; padding: 8px 16px 0; }
+  .tab {
+    flex: 1 1 0; height: 36px; border-radius: 8px; border: 1px solid var(--rule); background: var(--panel);
+    color: var(--muted); cursor: pointer;
+  }
+  .tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media (max-width: 1100px) {
+    main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stage svg { width: min(100%, calc(46vh * var(--w) / var(--h))); }
+  }
+  @media (max-width: 720px) {
+    header { padding: 16px 16px 4px; }
+    h1 { font-size: 18px; }
+    header p { font-size: 13px; }
+    .tabs { display: flex; }
+    main { grid-template-columns: 1fr; padding: 10px 16px 4px; }
+    .view:not(.selected) { display: none; }
+    .stage svg { width: min(100%, calc(var(--fit, 58vh) * var(--w) / var(--h))); }
+  }
+
+  /* ── Tooltip: flutua por cima da página, sempre dentro do ecrã ─── */
+  .tip {
+    position: fixed; z-index: 20; width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
+    background: var(--tip); border: 1px solid #4a515b; border-radius: 10px; padding: 12px 14px 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .6); font-size: 13px;
+  }
+  .tip[hidden] { display: none; }
+  .tip h2 { font-size: 15px; margin: 0 32px 10px 0; }
+  .tip .close {
+    position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 6px;
+    border: 1px solid var(--rule); background: transparent; cursor: pointer; line-height: 1;
+  }
+  .tip .close:hover, .tip .close:focus-visible { border-color: var(--accent); outline: none; }
+  .tip dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; }
+  .tip dt { color: var(--muted); }
+  .tip dd { margin: 0; }
+  .tip ol { margin: 0; padding-left: 18px; }
+  .tip code { font: 12px ui-monospace, "DejaVu Sans Mono", monospace; word-break: break-all; }
+  .tip.sheet { left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; max-height: 70vh; }
+  .tip.sheet dl { grid-template-columns: 1fr; gap: 2px; }
+  .tip.sheet dd { margin-bottom: 8px; }
+
+  /* ── Controlos e fases do ciclo ──────────────────────────────────── */
+  .controls {
+    position: sticky; bottom: 0; display: grid; grid-template-columns: auto 1fr auto; gap: 8px 16px;
+    align-items: end; padding: 12px 28px 16px; background: linear-gradient(transparent, var(--bg) 22%);
+  }
+  .play {
+    min-width: 84px; height: 34px; border-radius: 8px; border: 1px solid #5b6370; background: var(--panel); cursor: pointer;
+  }
+  .play:hover, .play:focus-visible { border-color: var(--accent); outline: none; }
+  .track { position: relative; min-width: 0; }
+  .phases { display: flex; gap: 6px; }
+  .phase {
+    flex: var(--d) 1 0; min-width: 0; height: 34px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 0 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); color: var(--muted);
+    font-size: 12px; cursor: pointer;
+  }
+  .phase svg { flex: none; width: 16px; height: 16px; }
+  .phase .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .phase.on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+  .phase:hover { color: var(--ink); }
+  .phase:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* Quando um nome deixa de caber inteiro, as fases ficam só com o ícone. */
+  .track.icons .phase { padding: 0; }
+  .track.icons .phase .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  input[type=range] { width: 100%; margin: 10px 0 0; accent-color: var(--accent); }
+  .clock { font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; color: var(--muted); padding-bottom: 2px; }
+  .hint { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; }
+  .loose .controls { position: static; background: none; } /* ecrã baixo demais: a página desliza */
+  @media (max-width: 720px) {
+    .controls { grid-template-columns: auto 1fr; padding: 10px 16px 14px; }
+    .track { grid-column: 1 / -1; order: -1; }
+  }
+
+  /* ── Como funciona: por baixo dos controlos, fora do primeiro ecrã ─ */
+  .about { padding: 26px 28px 34px; border-top: 1px solid var(--rule); color: var(--muted); }
+  .about h2 { font-size: 16px; color: var(--ink); margin: 0 0 10px; font-weight: 650; }
+  .about ul { margin: 0; padding-left: 18px; max-width: 80ch; display: grid; gap: 8px; }
+  .about b { color: var(--ink); font-weight: 600; }
+  .about code { font: 12.5px ui-monospace, "DejaVu Sans Mono", monospace; color: var(--ink); }
+  .credits { margin: 18px 0 0; font-size: 12px; }
+  @media (max-width: 720px) { .about { padding: 20px 16px 28px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Smoking Man — as quatro vistas</h1>
+  <p>Um boneco a fumar, animado no After Effects por scripts — aqui visto dos quatro lados, sincronizado, e desenhado com as mesmas formas e expressões que cada script cria no After Effects.</p>
+  <nav class="links" id="links" aria-label="Sobre o projeto"></nav>
+</header>
+
+<div class="tabs" id="tabs" role="tablist" aria-label="Vista"></div>
+<main id="views"></main>
+
+<div class="controls">
+  <button class="play" id="play" type="button">Pausa</button>
+  <div class="track">
+    <div class="phases" id="phases" role="group" aria-label="Fases do ciclo"></div>
+    <input id="scrub" type="range" min="0" step="0.04" aria-label="Tempo no ciclo">
+  </div>
+  <span class="clock" id="clock">0,00 s</span>
+  <p class="hint">O <i>i</i> de cada vista mostra os detalhes. Clicar numa fase salta para ela.</p>
+</div>
+
+<section class="about" id="como-funciona" aria-labelledby="como-funciona-titulo">
+  <h2 id="como-funciona-titulo">Como funciona</h2>
+  <ul>
+    <li><b>Um script por vista.</b> Cada vista é um ficheiro <code>.jsx</code> que, corrido no After Effects 2019 ou mais recente (File › Scripts › Run Script File…), cria a composição já animada, só com shape layers e expressões: sem plugins nem imagens.</li>
+    <li><b>Movimento por expressões, sem keyframes.</b> Tudo é função do tempo, num ciclo de 6 s que fecha sobre si próprio: a composição faz loop sem emenda, e afinar é mudar os parâmetros no topo do script.</li>
+    <li><b>O que se vê aqui é o próprio script.</b> Esta página desenha cada vista no browser a partir das formas e das expressões que o script cria no After Effects.</li>
+    <li><b>Validado fora do After Effects.</b> Cada script corre num After Effects simulado, que avalia todas as expressões em todos os frames. Ainda nenhum foi corrido no After Effects real.</li>
+  </ul>
+  <p class="credits" id="credits"></p>
+</section>
+
+<div class="tip" id="tip" role="dialog" aria-labelledby="tip-titulo" hidden></div>
+
+<script>
+// Gerado pelo scripts/overview.js a partir dos scripts de cada vista e do
+// package.json (versão, autor, licença e repositório).
+// Parâmetros do endereço: ?t=2.8 fixa um instante; &vista=2 escolhe a vista
+// mostrada em ecrãs estreitos (para capturas).
+const VIEWS = /*VIEWS*/null;
+const SITE = /*SITE*/null;
+
+/*RENDER*/
+
+const fmt = (x, d = 2) => x.toFixed(d).replace('.', ',');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const params = new URLSearchParams(location.search);
+const narrow = matchMedia('(max-width: 720px)');
+
+// ── As vistas ──────────────────────────────────────────────────────
+const main = document.getElementById('views');
+const tabsEl = document.getElementById('tabs');
+const cards = [], stages = [], tabs = [], infos = [];
+VIEWS.forEach((v, i) => {
+  const [, , cw, ch] = v.crop;
+  const card = document.createElement('section');
+  card.className = 'view';
+  card.id = `view-${i}`;
+  card.setAttribute('aria-labelledby', `label-${i}`);
+  card.style.setProperty('--w', cw);
+  card.style.setProperty('--h', ch);
+  card.innerHTML =
+    `<div class="stage" style="background:${rgb(v.scene.bg)}">` +
+      `<svg viewBox="${v.crop.join(' ')}" role="img" aria-label="${esc(v.label)}: ${esc(v.summary)}"></svg></div>` +
+    `<div class="caption"><b id="label-${i}">${esc(v.label)}</b><span>${esc(v.summary)}</span>` +
+      `<button class="info" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tip" ` +
+      `aria-label="Detalhes da ${esc(v.label)}">i</button></div>`;
+  main.appendChild(card);
+  cards.push(card);
+  stages.push(card.querySelector('svg'));
+  infos.push(card.querySelector('.info'));
+
+  const tab = document.createElement('button');
+  tab.type = 'button';
+  tab.className = 'tab';
+  tab.id = `tab-${i}`;
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', card.id);
+  tab.textContent = v.label.replace(/ view$/i, '');
+  tab.onclick = () => select(i);
+  tabsEl.appendChild(tab);
+  tabs.push(tab);
+});
+
+// Em ecrãs estreitos só se vê (e só se desenha) a vista escolhida.
+let selected = Math.min(Math.max(parseInt(params.get('vista') || '1', 10) - 1, 0), VIEWS.length - 1) || 0;
+function select(i, focus) {
+  selected = i;
+  cards.forEach((c, k) => c.classList.toggle('selected', k === i));
+  tabs.forEach((t, k) => {
+    t.setAttribute('aria-selected', String(k === i));
+    t.tabIndex = k === i ? 0 : -1;
+  });
+  if (focus) tabs[i].focus();
+  fitStage();
+  redraw();
+}
+// Numa só fila (as quatro, ou uma de cada vez) a figura encolhe o necessário
+// para que as legendas (com o i) e os controlos caibam no ecrã sem se taparem.
+// Em 2×2 a página desliza, como é natural.
+// Mede-se até ao fim dos controlos: o «Como funciona» fica por baixo, fora
+// do primeiro ecrã.
+const wide = matchMedia('(min-width: 1101px)');
+const about = document.getElementById('como-funciona');
+function fitStage() {
+  const root = document.documentElement;
+  const MIN = 260;
+  if (!narrow.matches && !wide.matches) { root.style.removeProperty('--fit'); root.classList.remove('loose'); return; }
+  const fit = innerHeight - (about.offsetTop - stages[selected].getBoundingClientRect().height);
+  root.classList.toggle('loose', fit < MIN); // não cabe: os controlos deixam de flutuar por cima
+  root.style.setProperty('--fit', `${Math.max(MIN, fit)}px`);
+}
+tabsEl.addEventListener('keydown', (e) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (step) { e.preventDefault(); select((selected + step + VIEWS.length) % VIEWS.length, true); }
+});
+narrow.addEventListener('change', () => { hideTip(); fitStage(); redraw(); });
+
+// ── Ligações para o projeto ────────────────────────────────────────
+const link = (href, text) => `<a href="${esc(href)}">${text}</a>`;
+document.getElementById('links').innerHTML =
+  (SITE.repo ? link(SITE.repo, 'Código e manuais no GitHub') : '') + link('#como-funciona', 'Como funciona');
+document.getElementById('credits').innerHTML = [
+  `Smoking Man v${esc(SITE.version)}`,
+  SITE.repo && link(SITE.repo, 'código, manuais e como contribuir no GitHub'),
+  `Licença ${esc(SITE.license)}`,
+  esc(SITE.author),
+].filter(Boolean).join(' · ');
+
+// ── Detalhes de cada vista (o i) ───────────────────────────────────
+// Com o rato, abrem ao passar e fecham ao sair; um clique fixa-os. Pelo
+// teclado, o foco abre-os e o Enter fixa-os e leva o foco lá para dentro,
+// para os links; o Esc fecha e devolve o foco ao i.
+const tip = document.getElementById('tip');
+let tipOwner = null, pinned = false, hideTimer = 0, quiet = false;
+const file = (rel, text) => (SITE.blob ? link(`${SITE.blob}/${rel}`, text) : text);
+function tipHtml(v) {
+  const arm = v.arm
+    ? `Cinemática inversa: braço de ${v.arm[0]} px e antebraço de ${v.arm[1]} px, que nunca deformam`
+    : 'Por poses (repouso e boca): o braço encurta de propósito, porque aponta para quem vê ou para longe';
+  return `<h2 id="tip-titulo">${esc(v.label)}</h2><button class="close" type="button" aria-label="Fechar">×</button><dl>` +
+    `<dt>O que se vê</dt><dd>${esc(v.summary)}</dd>` +
+    `<dt>Composição</dt><dd>«${esc(v.comp.name)}» · ${v.comp.width}×${v.comp.height} · ${v.comp.fps} fps · ${v.comp.duration} s</dd>` +
+    `<dt>Script</dt><dd>${file(v.scriptPath, `<code>${esc(v.script)}</code>`)}</dd>` +
+    (SITE.blob ? `<dt>Manual</dt><dd>${file(v.manual, esc(v.manual.split('/').pop()))}</dd>` : '') +
+    `<dt>Braço que fuma</dt><dd>${esc(arm)}</dd>` +
+    `<dt>Atrás do corpo</dt><dd>${esc(v.behind.length ? v.behind.join(', ') : 'Nada')}</dd>` +
+    `<dt>Camadas</dt><dd><ol>${v.layers.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></dd>` +
+    `<dt>Validação</dt><dd>${v.expressions} expressões, válidas em todos os ${v.frames} frames, fora do After Effects</dd></dl>`;
+}
+function placeTip() {
+  if (!tipOwner) return;
+  const m = 12, vw = document.documentElement.clientWidth, vh = innerHeight;
+  const sheet = vw <= 600;
+  tip.classList.toggle('sheet', sheet);
+  if (sheet) return;
+  const r = tipOwner.getBoundingClientRect();
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = `${Math.min(Math.max(m, r.right - w), vw - w - m)}px`;
+  let top = r.top - h - 8;                               // por cima do i, se couber
+  if (top < m) top = Math.min(r.bottom + 8, vh - h - m); // senão, por baixo
+  tip.style.top = `${Math.max(m, top)}px`;
+}
+function showTip(i, pin) {
+  clearTimeout(hideTimer);
+  if (tipOwner && tipOwner !== infos[i]) tipOwner.setAttribute('aria-expanded', 'false');
+  tipOwner = infos[i];
+  pinned = pin || pinned;
+  tip.innerHTML = tipHtml(VIEWS[i]);
+  tip.querySelector('.close').onclick = closeTip;
+  tip.hidden = false;
+  tipOwner.setAttribute('aria-expanded', 'true');
+  placeTip();
+}
+function hideTip() {
+  clearTimeout(hideTimer);
+  if (!tipOwner) return;
+  tip.hidden = true;
+  tipOwner.setAttribute('aria-expanded', 'false');
+  tipOwner = null;
+  pinned = false;
+}
+function closeTip() { // fecha e devolve o foco ao i, sem o voltar a abrir
+  const b = tipOwner;
+  hideTip();
+  if (b) { quiet = true; b.focus(); quiet = false; }
+}
+const softHide = () => { if (!pinned) hideTimer = setTimeout(hideTip, 180); };
+infos.forEach((btn, i) => {
+  btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showTip(i, false); });
+  btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') softHide(); });
+  btn.addEventListener('click', (e) => {
+    if (tipOwner === btn && pinned) { hideTip(); return; }
+    showTip(i, true);
+    if (e.detail === 0) tip.querySelector('.close').focus(); // veio do teclado
+  });
+  btn.addEventListener('focus', () => { if (!quiet) showTip(i, false); });
+  btn.addEventListener('blur', () => { if (!tip.contains(document.activeElement)) softHide(); });
+});
+tip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+tip.addEventListener('pointerleave', softHide);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tipOwner) closeTip(); });
+document.addEventListener('pointerdown', (e) => {
+  if (tipOwner && !tip.contains(e.target) && !e.target.closest('.info')) hideTip();
+});
+addEventListener('resize', () => { fitStage(); placeTip(); });
+addEventListener('scroll', placeTip, { passive: true });
+
+// ── O ciclo e as suas fases ────────────────────────────────────────
+const C = VIEWS[0].cycle, FPS = VIEWS[0].comp.fps;
+const ICON = {
+  rest: '<rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/>',
+  raise: '<circle cx="8" cy="3.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+         '<path d="M8 14.5V7.5M5 10.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  smoke: '<rect x="1.5" y="9.5" width="9.5" height="3.5" rx=".8" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
+         '<rect x="11.2" y="9.5" width="3.3" height="3.5" rx=".8"/>' +
+         '<path d="M12.6 7.6c-1.2-1.1 1.2-2.1 0-3.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+  exhale: '<path d="M4.6 13h7a2.6 2.6 0 0 0 .4-5.2 3.6 3.6 0 0 0-6.9-1A3.1 3.1 0 0 0 4.6 13z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+};
+const PHASES = [
+  { name: 'Parado', short: 'Parado', icon: 'rest', from: 0, to: C.raise },
+  { name: 'Leva à boca', short: 'Leva à boca', icon: 'raise', from: C.raise, to: C.reach },
+  { name: 'Fuma', short: 'Fuma', icon: 'smoke', from: C.reach, to: C.leave },
+  { name: 'Afasta e solta o fumo', short: 'Afasta', icon: 'exhale', from: C.leave, to: C.rest },
+  { name: 'Parado', short: 'Parado', icon: 'rest', from: C.rest, to: C.length },
+];
+const phasesEl = document.getElementById('phases');
+const phaseEls = PHASES.map((p) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'phase';
+  b.style.setProperty('--d', p.to - p.from);
+  b.title = `${p.name}: ${fmt(p.from, 1)} – ${fmt(p.to, 1)} s`;
+  b.setAttribute('aria-label', p.name);
+  b.innerHTML = `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${ICON[p.icon]}</svg><span class="label">${p.name}</span>`;
+  b.onclick = () => { const was = playing; seek((p.from + p.to) / 2); if (was) resume(); };
+  phasesEl.appendChild(b);
+  return b;
+});
+// Os nomes só aparecem se couberem todos inteiros: primeiro os completos,
+// depois os curtos, e por fim só os ícones (o nome completo continua no
+// title e para leitores de ecrã).
+const track = phasesEl.parentElement;
+const cut = () => phaseEls.some((b) => { const l = b.lastChild; return l.scrollWidth > l.clientWidth + 1; });
+function fitPhases() {
+  track.classList.remove('icons');
+  phaseEls.forEach((b, i) => { b.lastChild.textContent = PHASES[i].name; });
+  if (cut()) phaseEls.forEach((b, i) => { b.lastChild.textContent = PHASES[i].short; });
+  track.classList.toggle('icons', cut());
+}
+new ResizeObserver(fitPhases).observe(track);
+
+// ── Desenho e reprodução ───────────────────────────────────────────
+const scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+const playBtn = document.getElementById('play');
+scrub.max = C.length;
+
+let current = 0, lastFrame = -1;
+function draw(t) {
+  stages.forEach((svg, i) => {
+    if (!narrow.matches || i === selected) svg.innerHTML = renderScene(VIEWS[i].scene, t, `v${i}`);
+  });
+}
+function redraw() { lastFrame = -1; show(current); }
+function show(t) {
+  const frame = Math.floor(t * FPS + 1e-6);
+  t = frame / FPS; // como no AE: só nos frames
+  current = t;
+  if (frame !== lastFrame) { draw(t); lastFrame = frame; }
+  scrub.value = t;
+  clock.textContent = `${fmt(t)} s`;
+  PHASES.forEach((p, i) => phaseEls[i].classList.toggle('on', t >= p.from && t < p.to));
+}
+
+let playing = false, start = 0, offset = 0;
+function tick(now) {
+  if (!playing) return;
+  show((offset + (now - start) / 1000) % C.length);
+  requestAnimationFrame(tick);
+}
+function resume() { playing = true; start = performance.now(); playBtn.textContent = 'Pausa'; requestAnimationFrame(tick); }
+function pause() { playing = false; offset = current; playBtn.textContent = 'Tocar'; }
+function seek(t) { pause(); offset = t; show(t); }
+playBtn.onclick = () => (playing ? pause() : (offset = current, resume()));
+scrub.oninput = () => seek(parseFloat(scrub.value));
+
+select(selected);
+const fixed = params.get('t');
+if (fixed !== null) {
+  seek(parseFloat(fixed));
+} else if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  seek((C.reach + C.leave) / 2); // sem animação automática: fica a fumar
+} else {
+  resume();
+}
+</script>
+</body>
+</html>

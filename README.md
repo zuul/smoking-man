@@ -12,6 +12,10 @@ composição.
 |:---:|:---:|:---:|:---:|
 | Right view | Left view | Front view | Back view |
 
+**Ver a animação:** <https://zuul.github.io/smoking-man/> — as quatro
+vistas a tocar no browser, com os detalhes de cada uma e uma explicação de
+como funciona.
+
 ## Porquê
 
 Animar um braço à mão, keyframe a keyframe, é trabalho que não se reaproveita:
@@ -59,7 +63,15 @@ npm ci
 npm run check                                   # valida todos os scripts
 npm run build -- right-view                     # gera dist/right-view/
 npm run build -- right-view --destino <pasta>   # e copia o pacote para <pasta>
+npm run overview                                # gera dist/vistas.html: as quatro lado a lado
 ```
+
+A `vistas.html` mostra as quatro vistas sincronizadas, com as fases do ciclo e
+os detalhes de cada vista (composição, camadas, o que fica atrás do corpo)
+no botão **i**. Adapta-se ao ecrã: quatro lado a lado, duas a duas, ou uma de
+cada vez, com separadores, num telemóvel. Funciona no browser, sem internet.
+É também o site do projeto, <https://zuul.github.io/smoking-man/>, que o
+GitHub Actions publica a cada versão.
 
 Passo a passo, com a verificação de cada passo, em
 [`docs/02-installation/`](docs/02-installation/README.md).

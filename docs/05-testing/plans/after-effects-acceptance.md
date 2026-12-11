@@ -36,7 +36,9 @@ de expressões).
 ## Resultados
 
 Uma linha por corrida. Ao fechar uma vista, a frase «ainda não foi corrido no
-After Effects» sai do manual dessa vista e das notas de versão seguintes.
+After Effects» sai do manual dessa vista e das notas de versão seguintes; com
+as quatro fechadas, sai também da secção «Como funciona» da visualização
+(`scripts/lib/overview-template.html`).
 
 | Data | Vista e versão | After Effects | Resultado | Notas |
 |---|---|---|---|---|

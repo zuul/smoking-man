@@ -13,17 +13,21 @@ peças que todas as vistas partilham. As decisões de fundo estão nos ADRs
 ```
 src/<vista>/
 ├── smoking-man-<vista>.jsx   o script: é o que se entrega e o que corre no AE
-└── view.json                 título, script, manual, poses e recorte
+└── view.json                 ordem, nome, resumo, título, script, manual, poses e recorte
 scripts/
 ├── check.js                  valida todos os .jsx (npm run check)
 ├── build.js                  gera o pacote de uma vista (npm run build)
+├── overview.js               gera a visualização das quatro (npm run overview)
 └── lib/
     ├── ae-sim.js             o After Effects simulado
     ├── render.js             desenha uma cena como SVG, no browser
     ├── preview-template.html a pré-visualização de uma vista
+    ├── overview-template.html a visualização das quatro vistas
     └── manual.css            o aspeto do manual em PDF
 docs/03-manuals/<vista>.md    o manual da vista, que dá o LEIA-ME.pdf
 dist/<vista>/                 o pacote gerado (fora do Git)
+dist/vistas.html              a visualização das quatro (fora do Git)
+.github/workflows/pages.yml   publica a visualização no GitHub Pages, a cada versão
 ```
 
 ## 2. Anatomia de um `.jsx`
@@ -115,6 +119,9 @@ O `npm run check` corre cada `.jsx` contra uma imitação mínima da API do AE
 e avalia todas as expressões em todos os frames. O `npm run build` reutiliza a
 mesma cena para a pré-visualização (as expressões são avaliadas no browser,
 pelo `scripts/lib/render.js`), captura as poses do manual e converte o manual
-em PDF. Ver o
+em PDF. O `npm run overview` junta as cenas de todas as vistas numa só página,
+sincronizadas pelo ciclo, que o simulador lê da biblioteca das expressões; a
+cada versão, o workflow `.github/workflows/pages.yml` publica-a no GitHub
+Pages, como site do projeto. Ver o
 [ADR 0002](decisions/0002-validation-in-simulated-after-effects.md) para o que
 esta validação garante e o que não garante.

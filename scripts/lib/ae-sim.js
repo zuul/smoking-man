@@ -168,7 +168,7 @@ function checkRig(comp, evaluate) {
   if (!armExpr || !paperExpr) throw new Error('Rig incompleto: falta o caminho do braço ou o do papel do cigarro.');
 
   const fixed = (name) => `typeof ${name}==='undefined'?null:${name}`;
-  const [L1, L2, T2, T3, LB] = evaluate(libraryOf(armExpr) + `\n[${fixed('L1')},${fixed('L2')},T2,T3,LB];`, 0);
+  const [L1, L2, P, T1, T2, T3, T4, LB] = evaluate(libraryOf(armExpr) + `\n[${fixed('L1')},${fixed('L2')},P,T1,T2,T3,T4,LB];`, 0);
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   if (L1 !== null && L2 !== null) {
     let worst = 0;
@@ -181,7 +181,11 @@ function checkRig(comp, evaluate) {
   const filter = evaluate(paperExpr, (T2 + T3) / 2).vertices[0];
   const miss = dist(filter, LB);
   if (miss > 0.01) throw new Error(`O filtro fica a ${miss.toFixed(2)} px dos lábios a meio da fumaça.`);
-  return { armSegments: L1 !== null && L2 !== null ? [L1, L2] : null, filterMissPx: miss };
+  return {
+    armSegments: L1 !== null && L2 !== null ? [L1, L2] : null,
+    filterMissPx: miss,
+    cycle: { length: P, raise: T1, reach: T2, leave: T3, rest: T4 },
+  };
 }
 
 // Validação completa; lança um erro ao primeiro problema.

@@ -12,7 +12,7 @@ bloqueia.
   nas quatro vistas e registar o resultado. **Bloqueado por:** acesso a um
   After Effects.
 - [ ] Depois disso, tirar «ainda não foi corrido no After Effects» dos
-  manuais e do README.
+  manuais, do README e da secção «Como funciona» da visualização.
 
 ## 02 — Vistas
 

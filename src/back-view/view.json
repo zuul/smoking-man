@@ -1,4 +1,7 @@
 {
+  "order": 4,
+  "label": "Back view",
+  "summary": "De costas: a mão desaparece atrás da cabeça e só a ponta acesa do cigarro espreita ao lado.",
   "title": "Smoking Man — Back view",
   "script": "smoking-man-back-view.jsx",
   "manual": "docs/03-manuals/back-view.md",

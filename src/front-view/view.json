@@ -1,4 +1,7 @@
 {
+  "order": 3,
+  "label": "Front view",
+  "summary": "De frente: o braço que fuma, à esquerda de quem vê, leva o cigarro ao canto da boca.",
   "title": "Smoking Man — Front view",
   "script": "smoking-man-front-view.jsx",
   "manual": "docs/03-manuals/front-view.md",

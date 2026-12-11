@@ -11,8 +11,10 @@ anima, **correções**, **alterações de comportamento**, **instruções de
 atualização** e **compatibilidade** (versão do After Effects, motor de
 expressões, plugins, estado do teste no After Effects real).
 
-A nota e a tag Git criam-se juntas. O `CHANGELOG.md` é o registo contínuo;
-isto é o que acompanha cada entrega.
+A nota e a tag Git criam-se juntas. Enviar a tag para o GitHub publica também
+a visualização das quatro vistas no site do projeto (GitHub Pages), pelo
+workflow [`pages.yml`](../../.github/workflows/pages.yml). O `CHANGELOG.md` é
+o registo contínuo; isto é o que acompanha cada entrega.
 
 ## Índice
 
@@ -23,3 +25,4 @@ isto é o que acompanha cada entrega.
 | [v0.3.0](v0.3.0.md) | 2026-12-11 | Front view: o boneco de frente, sincronizado com a Right view |
 | [v0.4.0](v0.4.0.md) | 2026-12-11 | Left view: o boneco de perfil, do lado oposto |
 | [v0.5.0](v0.5.0.md) | 2026-12-11 | Back view: o boneco de costas |
+| [v0.6.0](v0.6.0.md) | 2026-12-11 | A página para ver as quatro vistas juntas, que é também o site do projeto |

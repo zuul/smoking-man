@@ -31,7 +31,9 @@ set -euo pipefail
 |---|---|---|
 | [`check.js`](check.js) | Valida todos os `.jsx` de `src/` no After Effects simulado | `npm run check`; à mão antes de cada commit |
 | [`build.js`](build.js) | Gera o pacote de uma vista em `dist/<vista>/` (e, com `--destino`, copia-o) | `npm run build -- <vista>` |
-| [`lib/ae-sim.js`](lib/ae-sim.js) | O After Effects simulado: corre o `.jsx`, valida e devolve a cena | `check.js`, `build.js` |
-| [`lib/render.js`](lib/render.js) | Desenha uma cena como SVG no browser; embutido na pré-visualização | `build.js` |
+| [`overview.js`](overview.js) | Gera `dist/vistas.html`, com as vistas lado a lado e sincronizadas (e, com `--destino`, copia-a) | `npm run overview`; o workflow `pages.yml`, a cada versão |
+| [`lib/ae-sim.js`](lib/ae-sim.js) | O After Effects simulado: corre o `.jsx`, valida e devolve a cena | `check.js`, `build.js`, `overview.js` |
+| [`lib/render.js`](lib/render.js) | Desenha uma cena como SVG no browser; embutido nas duas páginas | `build.js`, `overview.js` |
 | [`lib/preview-template.html`](lib/preview-template.html) | A pré-visualização de uma vista, onde o build embute a cena | `build.js` |
+| [`lib/overview-template.html`](lib/overview-template.html) | A visualização das quatro vistas, com legenda, detalhes de cada uma e «Como funciona»; é também o site do projeto | `overview.js` |
 | [`lib/manual.css`](lib/manual.css) | O aspeto do manual em PDF | `build.js` |

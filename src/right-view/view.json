@@ -1,4 +1,7 @@
 {
+  "order": 1,
+  "label": "Right view",
+  "summary": "De perfil, virado para a direita: vê-se o lado direito, e o braço que fuma fica do lado de cá.",
   "title": "Smoking Man — Right view",
   "script": "smoking-man-right-view.jsx",
   "manual": "docs/03-manuals/right-view.md",

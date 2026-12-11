@@ -12,6 +12,21 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [0.6.0] — 2026-12-11
+
+### Adicionado
+- **Visualização das quatro vistas** (`npm run overview`): uma página com as
+  quatro a tocar sincronizadas, com as fases do ciclo por baixo (clicar numa
+  fase salta para ela) e, no botão **i** de cada vista, os detalhes —
+  composição, script, braço, o que fica atrás do corpo, camadas e validação.
+  Adapta-se ao ecrã: quatro lado a lado, duas a duas, ou uma de cada vez, com
+  separadores, num telemóvel.
+- **Site do projeto** (<https://zuul.github.io/smoking-man/>): a mesma
+  página, com links para o código e os manuais e uma explicação de como
+  funciona, publicada no GitHub Pages a cada versão.
+
+---
+
 ## [0.5.0] — 2026-12-11
 
 ### Adicionado
