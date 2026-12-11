@@ -78,6 +78,15 @@ Todo o movimento é função de `time` com período igual ao ciclo, sem
 keyframes. A composição pode ter qualquer duração, e um múltiplo do ciclo
 dá um loop sem emenda.
 
+### 3.5. As vistas
+
+Os nomes são os das vistas ortográficas de um programa 3D: dizem que lado do
+boneco está virado para a câmara.
+
+| Vista | Braço que fuma | O que fica atrás do corpo |
+|---|---|---|
+| Right view | Cinemática inversa | O braço esquerdo |
+
 ## 4. Validação e pacote
 
 O `npm run check` corre cada `.jsx` contra uma imitação mínima da API do AE

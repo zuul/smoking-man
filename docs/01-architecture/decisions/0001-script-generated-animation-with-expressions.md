@@ -1,6 +1,6 @@
 # 0001 — A animação é gerada por um script .jsx, com o movimento em expressões
 
-**Data de criação:** 2026-12-11 · **Responsável:** Salustiano Silva · **Estado:** Aceite · **Última atualização:** 2026-12-11
+**Data de criação:** 2026-12-11 · **Responsável:** Salustiano Silva · **Estado:** Aceite, implementado na v0.2.0 · **Última atualização:** 2026-12-11
 
 ## 1. Contexto
 

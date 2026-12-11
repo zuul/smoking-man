@@ -1,0 +1,7 @@
+{
+  "title": "Smoking Man — Right view",
+  "script": "smoking-man-right-view.jsx",
+  "manual": "docs/03-manuals/right-view.md",
+  "poses": [0.5, 1.7, 2.8, 4.2],
+  "crop": [740, 70, 560, 900]
+}

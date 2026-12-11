@@ -12,6 +12,18 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [0.2.0] — 2026-12-11
+
+### Adicionado
+- **Right view:** script para o After Effects que cria a composição do boneco
+  de perfil, virado para a direita, a fumar. O braço direito leva o cigarro à
+  boca e afasta-o num ciclo de 6 s; a brasa aviva enquanto fuma, sai fumo da
+  ponta e, ao afastar, uma baforada pela boca. Validado fora do After
+  Effects; ainda não foi corrido no After Effects.
+- Manual da Right view.
+
+---
+
 ## [0.1.0] — 2026-12-11
 
 ### Adicionado

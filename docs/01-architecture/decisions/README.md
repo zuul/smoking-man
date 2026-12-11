@@ -30,5 +30,5 @@ reversível sem custo, não é um ADR — é uma linha no documento de design.
 
 | # | Título | Estado | Data |
 |---|---|---|---|
-| [0001](0001-script-generated-animation-with-expressions.md) | A animação é gerada por um script .jsx, com o movimento em expressões | Aceite | 2026-12-11 |
+| [0001](0001-script-generated-animation-with-expressions.md) | A animação é gerada por um script .jsx, com o movimento em expressões | Aceite, implementado na v0.2.0 | 2026-12-11 |
 | [0002](0002-validation-in-simulated-after-effects.md) | Os scripts validam-se num After Effects simulado, em Node | Aceite, implementado na v0.1.0 | 2026-12-11 |

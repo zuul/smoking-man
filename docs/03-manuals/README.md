@@ -22,4 +22,6 @@ altera os scripts. É a fonte do `LEIA-ME.pdf` do pacote de entrega.
 
 ## Índice
 
-Ainda nenhum.
+| Manual | Perfil / módulo | Última revisão |
+|---|---|---|
+| [right-view.md](right-view.md) | Quem anima no After Effects · Right view | 2026-12-11 (v0.2.0) |

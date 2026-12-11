@@ -19,3 +19,4 @@ isto é o que acompanha cada entrega.
 | Versão | Data | Destaque |
 |---|---|---|
 | [v0.1.0](v0.1.0.md) | 2026-12-11 | Estrutura base: validação, pacote de entrega e documentação, ainda sem vistas |
+| [v0.2.0](v0.2.0.md) | 2026-12-11 | Right view: o boneco de perfil a fumar |

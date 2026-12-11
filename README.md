@@ -8,6 +8,10 @@ script `.jsx` que, corrido no After Effects, cria a composição completa, já
 animada. Daí em diante continua-se no After Effects como em qualquer outra
 composição.
 
+| ![Right view](docs/03-manuals/right-view-screenshots/pose-3.png) |
+|:---:|
+| Right view |
+
 ## Porquê
 
 Animar um braço à mão, keyframe a keyframe, é trabalho que não se reaproveita:
@@ -26,8 +30,12 @@ expressões.
 Os nomes são os das vistas ortográficas de um programa 3D: dizem que lado do
 boneco está virado para a câmara.
 
-Ainda nenhuma: cada vista entra com o seu script, o seu manual e as suas
-capturas.
+| Vista | O que se vê | Script | Manual | Estado |
+|---|---|---|---|---|
+| Right view | De perfil, virado para a direita; o braço que fuma do lado de cá | [`src/right-view/`](src/right-view/) | [`right-view.md`](docs/03-manuals/right-view.md) | ✅ desde a v0.2.0 |
+
+Validada fora do After Effects; ainda não corrida no After Effects — ver o
+[plano de aceitação](docs/05-testing/plans/after-effects-acceptance.md).
 
 ## Usar
 
