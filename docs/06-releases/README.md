@@ -21,3 +21,4 @@ isto é o que acompanha cada entrega.
 | [v0.1.0](v0.1.0.md) | 2026-12-11 | Estrutura base: validação, pacote de entrega e documentação, ainda sem vistas |
 | [v0.2.0](v0.2.0.md) | 2026-12-11 | Right view: o boneco de perfil a fumar |
 | [v0.3.0](v0.3.0.md) | 2026-12-11 | Front view: o boneco de frente, sincronizado com a Right view |
+| [v0.4.0](v0.4.0.md) | 2026-12-11 | Left view: o boneco de perfil, do lado oposto |

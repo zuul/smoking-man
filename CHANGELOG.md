@@ -12,6 +12,17 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ---
 
+## [0.4.0] — 2026-12-11
+
+### Adicionado
+- **Left view:** o boneco de perfil virado para a esquerda — a vista oposta
+  à Right view, com o mesmo movimento. O braço que fuma fica do lado de lá,
+  atrás do corpo. Validado fora do After Effects; ainda não foi corrido no
+  After Effects.
+- Manual da Left view.
+
+---
+
 ## [0.3.0] — 2026-12-11
 
 ### Adicionado

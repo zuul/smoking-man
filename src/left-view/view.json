@@ -1,0 +1,7 @@
+{
+  "title": "Smoking Man — Left view",
+  "script": "smoking-man-left-view.jsx",
+  "manual": "docs/03-manuals/left-view.md",
+  "poses": [0.5, 1.7, 2.8, 4.2],
+  "crop": [620, 70, 560, 900]
+}

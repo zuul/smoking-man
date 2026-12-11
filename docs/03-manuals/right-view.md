@@ -12,7 +12,7 @@ Um boneco simples, preto com contorno branco, de perfil e virado para a direita.
 |:---:|:---:|:---:|:---:|
 | **Parado** · 0,5 s | **Leva à boca** · 1,7 s | **Fuma** · 2,8 s | **Afasta e solta o fumo** · 4,2 s |
 
-Está de perfil e virado para a direita: vê-se o lado direito do boneco, e o braço que fuma fica do lado de quem vê. Tudo é gerado por um script: as formas são shape layers e o movimento é feito por expressões, sem plugins.
+Está de perfil e virado para a direita: vê-se o lado direito do boneco, e o braço que fuma fica do lado de quem vê. A vista do lado oposto é a Left view. Tudo é gerado por um script: as formas são shape layers e o movimento é feito por expressões, sem plugins.
 
 ## 2. O pacote de entrega
 

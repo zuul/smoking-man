@@ -8,9 +8,9 @@ script `.jsx` que, corrido no After Effects, cria a composição completa, já
 animada. Daí em diante continua-se no After Effects como em qualquer outra
 composição.
 
-| ![Right view](docs/03-manuals/right-view-screenshots/pose-3.png) | ![Front view](docs/03-manuals/front-view-screenshots/pose-3.png) |
-|:---:|:---:|
-| Right view | Front view |
+| ![Right view](docs/03-manuals/right-view-screenshots/pose-3.png) | ![Left view](docs/03-manuals/left-view-screenshots/pose-3.png) | ![Front view](docs/03-manuals/front-view-screenshots/pose-3.png) |
+|:---:|:---:|:---:|
+| Right view | Left view | Front view |
 
 ## Porquê
 
@@ -28,12 +28,13 @@ expressões.
 ## Vistas
 
 Os nomes são os das vistas ortográficas de um programa 3D: dizem que lado do
-boneco está virado para a câmara. As duas têm o mesmo ciclo de 6 s e podem
-cortar-se uma para a outra a meio.
+boneco está virado para a câmara. As três têm o mesmo ciclo de 6 s e podem
+cortar-se umas para as outras a meio.
 
 | Vista | O que se vê | Script | Manual | Estado |
 |---|---|---|---|---|
 | Right view | De perfil, virado para a direita; o braço que fuma do lado de cá | [`src/right-view/`](src/right-view/) | [`right-view.md`](docs/03-manuals/right-view.md) | ✅ desde a v0.2.0 |
+| Left view | De perfil, virado para a esquerda; o braço que fuma do lado de lá | [`src/left-view/`](src/left-view/) | [`left-view.md`](docs/03-manuals/left-view.md) | ✅ desde a v0.4.0 |
 | Front view | De frente; o cigarro ao canto da boca | [`src/front-view/`](src/front-view/) | [`front-view.md`](docs/03-manuals/front-view.md) | ✅ desde a v0.3.0 |
 
 Todas validadas fora do After Effects; nenhuma corrida ainda no After Effects

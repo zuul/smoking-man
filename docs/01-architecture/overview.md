@@ -96,12 +96,16 @@ boneco está virado para a câmara.
 | Vista | Braço que fuma | O que fica atrás do corpo |
 |---|---|---|
 | Right view | Cinemática inversa | O braço esquerdo |
+| Left view | Cinemática inversa, espelhada (`LADO_COTOVELO = -1`) | O braço direito e o cigarro |
 | Front view | Poses (§3.2.1) | Nada |
 
-Cada script é autónomo
+A Left view é a oposta da Right view: a mesma geometria com o x de sinal
+trocado e os ângulos em 180° menos o ângulo, e outra ordem das camadas — o que
+está do lado de lá do boneco fica em camadas por baixo do corpo. Cada script
+continua autónomo
 ([ADR 0001](decisions/0001-script-generated-animation-with-expressions.md)):
 os construtores e a biblioteca das expressões repetem-se em cada `.jsx`, e uma
-mudança que deva valer para as duas vistas faz-se nos dois scripts.
+mudança que deva valer para duas vistas faz-se nos dois scripts.
 
 ## 4. Validação e pacote
 
