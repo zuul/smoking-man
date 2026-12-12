@@ -26,3 +26,4 @@ o registo contínuo; isto é o que acompanha cada entrega.
 | [v0.4.0](v0.4.0.md) | 2026-12-11 | Left view: o boneco de perfil, do lado oposto |
 | [v0.5.0](v0.5.0.md) | 2026-12-11 | Back view: o boneco de costas |
 | [v0.6.0](v0.6.0.md) | 2026-12-11 | A página para ver as quatro vistas juntas, que é também o site do projeto |
+| [v0.7.0](v0.7.0.md) | 2026-12-12 | Manuais para trabalhar a composição no After Effects e para fazer a animação à mão |

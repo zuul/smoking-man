@@ -10,6 +10,10 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+---
+
+## [0.7.0] — 2026-12-12
+
 ### Adicionado
 - **Trabalhar no After Effects:** um manual comum às quatro vistas sobre o
   que esperar da composição gerada — o que já vem feito, o que se muda no
