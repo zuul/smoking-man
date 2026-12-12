@@ -64,6 +64,10 @@ por que ordem trabalhar para não perder o acabamento, está no manual
 [Trabalhar no After Effects](docs/03-manuals/working-in-after-effects.md),
 comum às quatro vistas.
 
+**Sem o script:** para fazer a mesma animação à mão no After Effects,
+keyframe a keyframe, com as medidas e os ângulos do script, ver o manual
+[Animar à mão no After Effects](docs/03-manuals/animating-by-hand.md).
+
 **Validar e gerar o pacote de entrega** (script, pré-visualização e manual em
 PDF), com Node 22.12+ e o Chromium ou o Chrome instalados:
 
@@ -106,6 +110,7 @@ Decisões e racional em [`docs/01-architecture/`](docs/01-architecture/README.md
 | [`docs/02-installation/`](docs/02-installation/README.md) | Como validar e gerar os pacotes |
 | [`docs/03-manuals/`](docs/03-manuals/README.md) | Manual de cada vista, para quem anima |
 | [`working-in-after-effects.md`](docs/03-manuals/working-in-after-effects.md) | O que esperar no After Effects: o que se muda lá, o que só no script e por que ordem |
+| [`animating-by-hand.md`](docs/03-manuals/animating-by-hand.md) | Fazer a mesma animação à mão no After Effects, sem o script |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Regras canónicas do projeto |
 | [`CHANGELOG.md`](CHANGELOG.md) | O que mudou, versão a versão |
 

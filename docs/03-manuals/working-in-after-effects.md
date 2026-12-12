@@ -62,6 +62,8 @@ Para animar uma propriedade à mão em vez de a deixar à expressão, seleciona-
 
 Serve para retoques pontuais, não para reanimar o braço. Cada membro está desenhado duas vezes, nos grupos **Preenchimento** e **Contorno**, e um retoque num tem de se repetir no outro. E a ligação ao script perde-se: se o script voltar a correr, os retoques não passam para a composição nova.
 
+Para fazer a animação inteira à mão, sem o script, o repositório do projeto tem um manual próprio: «Animar à mão no After Effects».
+
 ## 7. Estado
 
 Os scripts foram validados fora do After Effects: a sintaxe e as 87 expressões de cada vista, avaliadas em todos os frames. **Ainda não foram corridos no After Effects.** O que este manual diz do After Effects é o comportamento habitual do programa, por confirmar com estes scripts. Se alguma coisa não corresponder, ou se o script der erro, a mensagem (com o número da linha) deve ser enviada ao autor.

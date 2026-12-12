@@ -17,6 +17,11 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   não perder o acabamento quando o script volta a correr. O README e o
   manual de cada vista apontam para ele, e o `LEIA-ME.pdf` de cada pacote
   traz-o em anexo.
+- **Animar à mão no After Effects:** um manual para fazer a mesma animação
+  sem o script — shape layers, parenting e keyframes —, com as medidas, as
+  cores e os ângulos de cada pose tirados do script, dois caminhos para o
+  fumo, como chegar às outras vistas e ligações para a ajuda oficial do
+  After Effects e para o Duik.
 - Plano de aceitação: três casos para confirmar no After Effects o que o
   manual novo diz (a composição dentro de outra, a troca da fonte depois
   de voltar a correr o script e a conversão de expressões em keyframes).
