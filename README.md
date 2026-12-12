@@ -5,8 +5,8 @@
 Um boneco simples, preto com contorno branco, que leva o cigarro à boca, fuma
 e afasta-o, em ciclo. Cada vista — de cada lado, de frente e de costas — é um
 script `.jsx` que, corrido no After Effects, cria a composição completa, já
-animada. Daí em diante continua-se no After Effects como em qualquer outra
-composição.
+animada. Daí em diante, o acabamento faz-se no After Effects e o movimento
+afina-se no script.
 
 | ![Right view](docs/03-manuals/right-view-screenshots/pose-3.png) | ![Left view](docs/03-manuals/left-view-screenshots/pose-3.png) | ![Front view](docs/03-manuals/front-view-screenshots/pose-3.png) | ![Back view](docs/03-manuals/back-view-screenshots/pose-3.png) |
 |:---:|:---:|:---:|:---:|
@@ -55,6 +55,15 @@ Code › Download ZIP na página do repositório. Para usar só uma vista basta 
 e escolher o `.jsx` da vista. O manual de cada vista explica o que fica na
 composição e como afinar.
 
+**O que esperar:** a composição chega pronta e em ciclo contínuo, sem nada
+para animar. No After Effects faz-se o acabamento e a integração (enquadrar,
+cores, cenário, som, render). O movimento (tempos, trajetória da mão,
+cigarro, fumo) muda-se nos parâmetros do script, e voltar a correr o script
+cria uma composição nova, sem os retoques da anterior. O que se muda onde, e
+por que ordem trabalhar para não perder o acabamento, está no manual
+[Trabalhar no After Effects](docs/03-manuals/working-in-after-effects.md),
+comum às quatro vistas.
+
 **Validar e gerar o pacote de entrega** (script, pré-visualização e manual em
 PDF), com Node 22.12+ e o Chromium ou o Chrome instalados:
 
@@ -96,6 +105,7 @@ Decisões e racional em [`docs/01-architecture/`](docs/01-architecture/README.md
 | [`docs/01-architecture/`](docs/01-architecture/README.md) | Como os scripts estão construídos, ADRs |
 | [`docs/02-installation/`](docs/02-installation/README.md) | Como validar e gerar os pacotes |
 | [`docs/03-manuals/`](docs/03-manuals/README.md) | Manual de cada vista, para quem anima |
+| [`working-in-after-effects.md`](docs/03-manuals/working-in-after-effects.md) | O que esperar no After Effects: o que se muda lá, o que só no script e por que ordem |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Regras canónicas do projeto |
 | [`CHANGELOG.md`](CHANGELOG.md) | O que mudou, versão a versão |
 

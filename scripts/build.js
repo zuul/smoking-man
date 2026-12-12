@@ -5,7 +5,8 @@
 //   1. valida o .jsx, como o `npm run check`;
 //   2. gera dist/<vista>/pre-visualizacao.html;
 //   3. captura as poses do manual em docs/03-manuals/<vista>-screenshots/;
-//   4. converte docs/03-manuals/<vista>.md em dist/<vista>/LEIA-ME.pdf;
+//   4. converte docs/03-manuals/<vista>.md em dist/<vista>/LEIA-ME.pdf, com o
+//      manual comum às vistas (working-in-after-effects.md) em anexo;
 //   5. copia o .jsx para dist/<vista>/;
 //   6. com --destino <pasta>, copia o pacote para essa pasta.
 //
@@ -28,6 +29,8 @@ const { validate, sceneOf } = require('./lib/ae-sim');
 
 const ROOT = path.join(__dirname, '..');
 const PACKAGE_FILES = ['LEIA-ME.pdf', 'pre-visualizacao.html'];
+// O manual comum às vistas, que o PDF de cada uma leva em anexo.
+const COMMON_MANUAL = path.join(ROOT, 'docs', '03-manuals', 'working-in-after-effects.md');
 
 function fail(message) {
   console.error(`✘ ${message}`);
@@ -99,13 +102,17 @@ async function main() {
     }
     console.log(`✔ ${config.poses.length} poses: ${path.relative(ROOT, shotsDir)}/`);
 
-    // 4. Manual em PDF
+    // 4. Manual em PDF, com o manual comum em anexo. No PDF, um link para o
+    // .md do manual comum ficava morto: passa a apontar para o anexo.
     const manualPath = path.join(ROOT, config.manual);
     const css = fs.readFileSync(path.join(__dirname, 'lib', 'manual.css'), 'utf8');
+    const commonLink = new RegExp(`href="${path.basename(COMMON_MANUAL).replace(/\./g, '\\.')}(#[^"]*)?"`, 'g');
+    const body = marked.parse(fs.readFileSync(manualPath, 'utf8')).replace(commonLink, 'href="#anexo"') +
+      `<section id="anexo">${marked.parse(fs.readFileSync(COMMON_MANUAL, 'utf8'))}</section>`;
     const html = '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8">' +
       `<base href="${pathToFileURL(path.dirname(manualPath)).href}/">` +
       `<title>${config.title}</title><style>${css}</style></head><body>` +
-      marked.parse(fs.readFileSync(manualPath, 'utf8')) + '</body></html>';
+      body + '</body></html>';
     const htmlPath = path.join(outDir, '.manual.html');
     fs.writeFileSync(htmlPath, html);
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'load' });

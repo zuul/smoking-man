@@ -1,6 +1,6 @@
 # Aceitação no After Effects
 
-**Data de criação:** 2026-12-11 · **Responsável:** Salustiano Silva · **Estado:** Por correr · **Última atualização:** 2026-12-11
+**Data de criação:** 2026-12-11 · **Responsável:** Salustiano Silva · **Estado:** Por correr · **Última atualização:** 2026-12-12
 
 O `npm run check` valida os scripts fora do After Effects
 ([ADR 0002](../../01-architecture/decisions/0002-validation-in-simulated-after-effects.md)).
@@ -32,13 +32,20 @@ de expressões).
 | 7 | Ver as camadas de fumo | Têm Gaussian Blur; o fumo é suave, não em pontos |
 | 8 | Edit › Undo uma vez | Desaparece tudo o que o script criou |
 | 9 | Render de um ciclo (6 s) em loop | Sem salto na emenda |
+| 10 | Pôr a composição dentro de outra e escalá-la a 200 %, com **Collapse Transformations** ligado | O fundo fica transparente e as formas continuam nítidas |
+| 11 | Correr o script outra vez e trocar a fonte dessa camada: arrastar para cima dela, com Alt (Option no Mac), a composição nova do painel Project | A camada mantém a posição, a escala e os efeitos |
+| 12 | **Convert Expression to Keyframes** no caminho do braço que fuma | Um keyframe por frame, e a expressão fica desligada |
+
+Os casos 10 a 12 confirmam o manual comum, «Trabalhar no After Effects», e
+bastam numa das vistas.
 
 ## Resultados
 
 Uma linha por corrida. Ao fechar uma vista, a frase «ainda não foi corrido no
 After Effects» sai do manual dessa vista e das notas de versão seguintes; com
-as quatro fechadas, sai também da secção «Como funciona» da visualização
-(`scripts/lib/overview-template.html`).
+as quatro fechadas, sai também do manual comum
+(`docs/03-manuals/working-in-after-effects.md`, secção 7) e da secção «Como
+funciona» da visualização (`scripts/lib/overview-template.html`).
 
 | Data | Vista e versão | After Effects | Resultado | Notas |
 |---|---|---|---|---|

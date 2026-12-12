@@ -10,6 +10,24 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+### Adicionado
+- **Trabalhar no After Effects:** um manual comum às quatro vistas sobre o
+  que esperar da composição gerada — o que já vem feito, o que se muda no
+  After Effects, o que só se muda no script e por que ordem trabalhar para
+  não perder o acabamento quando o script volta a correr. O README e o
+  manual de cada vista apontam para ele, e o `LEIA-ME.pdf` de cada pacote
+  traz-o em anexo.
+- Plano de aceitação: três casos para confirmar no After Effects o que o
+  manual novo diz (a composição dentro de outra, a troca da fonte depois
+  de voltar a correr o script e a conversão de expressões em keyframes).
+
+### Corrigido
+- O README dizia que, depois de gerada, a composição se trabalha «como em
+  qualquer outra»; passa a dizer o que se faz no After Effects e o que se
+  faz no script.
+- Os manuais diziam que as 87 expressões de cada vista partilham um bloco
+  comum; são 51 — as de tamanho e opacidade do fumo do cigarro não o levam.
+
 ---
 
 ## [0.6.0] — 2026-12-11

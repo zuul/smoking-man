@@ -33,3 +33,6 @@ table:has(img) td strong { color: var(--ink); }
 
 blockquote { background: var(--tint); border-left: 3px solid var(--accent); padding: 2.5mm 3.5mm; margin: 2mm 0 3mm; break-inside: avoid; }
 blockquote p:last-child { margin-bottom: 0; }
+
+/* O manual comum às vistas, em anexo ao da vista: começa numa página nova. */
+#anexo { break-before: page; }

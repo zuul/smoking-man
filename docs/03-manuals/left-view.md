@@ -2,7 +2,7 @@
 
 Boneco a fumar, de perfil, com o lado esquerdo para a câmara: manual para gerar a animação e continuar no After Effects.
 
-**Data de criação:** 2026-12-11 · **Responsável:** Salustiano Silva · **Estado:** Em vigor (v0.4.0) · **Última atualização:** 2026-12-11
+**Data de criação:** 2026-12-11 · **Responsável:** Salustiano Silva · **Estado:** Em vigor (v0.4.0) · **Última atualização:** 2026-12-12
 
 ## 1. A animação
 
@@ -20,7 +20,7 @@ A geometria é a da Right view espelhada; muda a ordem das camadas, para que o b
 |---|---|
 | `smoking-man-left-view.jsx` | O script que cria a composição no After Effects. |
 | `pre-visualizacao.html` | A animação a correr no browser, sem internet, com um cursor para percorrer os frames. Usa as mesmas formas e expressões que o script. |
-| `LEIA-ME.pdf` | Este manual. |
+| `LEIA-ME.pdf` | Este manual e, em anexo, o manual comum às quatro vistas, «Trabalhar no After Effects». |
 
 ## 3. Gerar a composição
 
@@ -69,7 +69,7 @@ O ciclo repete-se indefinidamente, por isso a composição pode ter qualquer dur
 
 ### Pelo script (recomendado)
 
-Tempos, posições, medidas e cores estão no topo do `.jsx`, na secção «Parâmetros». Abre-se num editor de texto, muda-se o valor e volta-se a correr o script. É o caminho certo para mexer no movimento: as 87 expressões partilham um bloco comum (o ciclo, a aceleração e a cinemática inversa), e mudá-lo à mão no After Effects obrigaria a editar todas.
+Tempos, posições, medidas e cores estão no topo do `.jsx`, na secção «Parâmetros». Abre-se num editor de texto, muda-se o valor e volta-se a correr o script. É o caminho certo para mexer no movimento: 51 das 87 expressões levam cada uma a sua cópia de um bloco comum (o ciclo, a aceleração e a cinemática inversa), e mudá-lo à mão no After Effects obrigaria a editá-las uma a uma.
 
 | Parâmetro | O que controla |
 |---|---|
@@ -92,6 +92,7 @@ As posições são em píxeis a partir do centro da composição, com o y a cres
 
 - As cores e espessuras são valores fixos nos Fill e Stroke de cada grupo e mudam-se diretamente. A exceção é a brasa: a cor dela vem de uma expressão, que tem as duas cores (apagada e acesa) escritas na última linha.
 - Para animar à mão em vez de por expressão, seleciona-se a propriedade e usa-se **Animation › Keyframe Assistant › Convert Expression to Keyframes**. Fica um keyframe por frame e a expressão é desligada. É útil sobretudo para retoques pontuais.
+- O que se pode mudar no After Effects sem perder o trabalho quando o script volta a correr, o que só se muda no script e por que ordem trabalhar: [Trabalhar no After Effects](working-in-after-effects.md), o manual comum às quatro vistas.
 
 ## 7. Estado e limitações
 

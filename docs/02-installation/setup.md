@@ -60,7 +60,8 @@ npm run build -- right-view
 
 **Verificação:** quatro linhas `✔` (validação, pré-visualização, poses,
 manual) e, em `dist/right-view/`, o `.jsx`, o `pre-visualizacao.html` e o
-`LEIA-ME.pdf`. Abrir a pré-visualização no browser e as poses em
+`LEIA-ME.pdf`, que acaba com o manual comum «Trabalhar no After Effects» em
+anexo. Abrir a pré-visualização no browser e as poses em
 `docs/03-manuals/right-view-screenshots/`. Seguro repetir: reescreve tudo.
 
 As poses do manual ficam versionadas; se mudarem, o `git status` mostra-o, e
