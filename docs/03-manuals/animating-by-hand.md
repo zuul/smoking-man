@@ -37,13 +37,15 @@ As capturas das poses de cada manual (por exemplo, [`right-view-screenshots/`](r
 
 Convertem-se em **Guide Layer** (**Layer › Guide Layer**): servem de referência e não saem no render. Na Right view, mostram o boneco aos 0,5 s (parado), 1,7 s (a meio do caminho para a boca), 2,8 s (a fumar) e 4,2 s (quase a pousar).
 
+![A captura da pose dos 0,5 s posta na composição de 1920×1080, com a Position no centro dela, em (1020, 520).](animating-by-hand-screenshots/tracing.png)
+
 ### Medidas da Right view
 
 Em coordenadas da composição. O script mede em píxeis a partir do centro; no After Effects, soma-se (960, 540).
 
 | O quê | Valor |
 |---|---|
-| Composição | 1920×1080, 25 fps, 6 s; fundo #292E36 |
+| Composição | 1920×1080, 25 fps, fundo #292E36; ciclo de 6 s (a do script tem 12 s, dois ciclos) |
 | Espessuras | Membros 44 px; contorno branco 6 px |
 | Cabeça | Ø124, centro em (972, 245) |
 | Tronco | 110×270, Roundness 48, centro em (960, 468) |
@@ -53,6 +55,8 @@ Em coordenadas da composição. O script mede em píxeis a partir do centro; no 
 | Cigarro, em repouso | Do filtro (1114, 454) à ponta (1187, 393): 95 px a −40° |
 | Cigarro | 10 px de grossura; filtro de 18 px; brasa de 10 px |
 | Cores | Corpo #000000, contorno #FFFFFF, papel #F5F5ED, filtro #D9914D, brasa #BF380F (acesa #FFB32E), fumo #E6E6E6 |
+
+![O braço em repouso, com cinco pontos numerados (ombro, cotovelo, centro da mão, filtro e ponta) e as coordenadas de cada um.](animating-by-hand-screenshots/rest-pose.png)
 
 Nas outras vistas, as medidas estão no topo do `.jsx` de cada uma, na secção «Parâmetros».
 
@@ -71,6 +75,8 @@ Duas shape layers: **Corpo** e, por baixo, **Braço esquerdo**. Cada uma leva do
 
 O contorno faz-se com **Layer › Layer Styles › Stroke** em cada uma das duas camadas: Size 6, Position Outside, cor branca. Rodeia a camada inteira, por isso as partes que se tocam fundem-se numa só silhueta, como no script.
 
+![O Corpo em três passos: as pernas em caminhos abertos com Stroke, a cabeça e o tronco com Fill, e a camada inteira com o Layer Style Stroke.](animating-by-hand-screenshots/body-groups.png)
+
 ### 3.3. Braço que fuma
 
 Desenha-se já na pose de repouso, com os pontos da secção 2, em três shape layers com Stroke preto de 44 px e pontas redondas. A âncora de cada uma muda-se com a **Pan Behind tool** (Y):
@@ -81,14 +87,18 @@ Desenha-se já na pose de repouso, com os pontos da secção 2, em três shape l
 | Antebraço | Do cotovelo à mão | Cotovelo (978, 499) | Braço |
 | Mão | Círculo Ø54, com Fill preto | Centro (1139, 462) | Antebraço |
 
+![As três camadas do braço, com a âncora no ombro, no cotovelo e no centro da mão, e a ordem das camadas na timeline, com o parent de cada uma.](animating-by-hand-screenshots/fk-chain.png)
+
 O contorno do braço não se faz com Layer Style: o contorno de cada peça riscaria a peça vizinha no cotovelo. Faz-se como no script, com uma cópia branca por baixo:
 
-1. Duplicam-se as três camadas (**Edit › Duplicate**).
+1. Duplicam-se as três camadas (**Edit › Duplicate**), e as cópias ganham nomes que as distingam: **Braço contorno**, **Antebraço contorno** e **Mão contorno**.
 2. Nas cópias, o Stroke passa a branco de 56 px (44 + 2 × 6); na mão, o Fill passa a branco e o círculo a Ø66.
 3. As três cópias vão para baixo das três pretas, ainda por cima do Corpo.
 4. Cada cópia passa a ter parent na sua gémea preta. Assim segue tudo o que se animar na preta.
 
 Isto faz-se antes de animar: as cópias não levam keyframes.
+
+![À esquerda, um Layer Style em cada peça: o contorno de cada uma risca a de baixo, no cotovelo e no pulso. À direita, as cópias brancas por baixo: uma só silhueta.](animating-by-hand-screenshots/white-copies.png)
 
 ### 3.4. Cigarro
 
@@ -100,6 +110,8 @@ Uma shape layer **Cigarro**, por cima do braço, desenhada na pose de repouso, d
 | Filtro | Os 18 px do lado do filtro | #D9914D |
 | Papel | O cigarro inteiro | #F5F5ED |
 | Contorno | O cigarro inteiro, mais 2 px em cada ponta | Preto, de 15 px |
+
+![O cigarro na horizontal, com as medidas do papel, do filtro e da brasa, o contorno preto e o ponto onde os dedos o seguram.](animating-by-hand-screenshots/cigarette.png)
 
 O Cigarro tem parent na **Mão** preta: segue o braço sem keyframes próprios.
 
@@ -115,9 +127,13 @@ Só se animam as rotações das três camadas pretas: as cópias brancas e o cig
 
 Os ângulos vêm da geometria do script. Na boca, o filtro fica nos lábios, em (1023, 274), com o cigarro a 8°. A pose a meio dá à mão o arco para a frente, e coincide com a captura dos 1,7 s.
 
+![As três poses do braço: em repouso, como se desenha, com as âncoras; a meio e na boca, com a rotação de cada camada.](animating-by-hand-screenshots/three-poses.png)
+
 - **Copiar, não refazer:** cria-se cada pose uma vez e copiam-se os keyframes para os outros instantes. Com valores iguais aos 2,2 s e aos 3,4 s, o filtro não sai dos lábios durante a fumaça.
 - **Aceleração:** **Easy Ease** (F9) nos keyframes de repouso e da boca. Nos da pose a meio, Auto Bezier (**Animation › Keyframe Interpolation**, Temporal Interpolation), para o braço não parar a meio. Depois, afinam-se as curvas no Graph Editor até o arranque e a travagem ficarem suaves.
 - **Sem pose a meio:** a mão vai mais a direito, mas o movimento fica mais simples de afinar. Nesse caso, Easy Ease com Influence de 67 % (**Animation › Keyframe Velocity**) dá a mesma velocidade máxima do script.
+
+![A posição e a velocidade de um movimento: com Influence de 67 %, o Easy Ease chega à velocidade máxima do script; com os 33 % por omissão, fica-se pela metade.](animating-by-hand-screenshots/easing.png)
 
 ### 3.6. Brasa
 
@@ -149,9 +165,13 @@ Uma shape layer com sete círculos, Fill #E6E6E6, e Gaussian Blur 7:
 
 No script, cada um dura 2,2 s. À mão, encurtam-se um pouco, para todos acabarem antes dos 6 s e o loop não os cortar.
 
+![À esquerda, o caminho da Producer Position atrás da ponta do cigarro; à direita, os sete círculos da baforada em leque a partir dos lábios.](animating-by-hand-screenshots/smoke-and-puff.png)
+
 ### 3.9. Loop e render
 
 Com os keyframes de repouso iguais aos 0 s e aos 6 s, a composição de 6 s fecha sobre si própria: um render dos 6 s repete-se sem emenda. Para a composição durar mais sem copiar keyframes, a única expressão que vale a pena é `loopOut("cycle")`, em cada propriedade animada.
+
+![O ciclo de 6 s na timeline: os keyframes de cada propriedade, com o tipo de interpolação e as rotações do braço.](animating-by-hand-screenshots/timeline.png)
 
 ## 4. As outras vistas
 

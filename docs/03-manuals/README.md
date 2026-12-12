@@ -17,7 +17,9 @@ pacote de entrega: o manual da vista, com o comum em anexo.
   [`animating-by-hand.md`](animating-by-hand.md). Não entra no pacote de
   entrega.
 - Capturas em sub-pasta com o nome do manual, `<vista>-screenshots/`, geradas
-  pelo build a partir do próprio script — não se editam à mão.
+  pelo build a partir do próprio script — não se editam à mão. As figuras do
+  «Animar à mão» ficam em `animating-by-hand-screenshots/`, geradas pelo
+  `npm run figures`, também a partir do script.
 
 ## Regras
 

@@ -22,6 +22,14 @@ o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
   cores e os ângulos de cada pose tirados do script, dois caminhos para o
   fumo, como chegar às outras vistas e ligações para a ajuda oficial do
   After Effects e para o Duik.
+- **Figuras no «Animar à mão»:** dez — onde pôr a captura para decalcar,
+  os pontos do braço em repouso, os grupos do corpo, as três camadas do
+  braço com as âncoras, porque é que o contorno do braço se faz com cópias
+  brancas por baixo, as medidas do cigarro, as três poses com a rotação de
+  cada camada, a aceleração do Easy Ease ao lado da do script, a timeline
+  do ciclo inteiro, e o caminho do fumo e da baforada. São geradas a partir
+  do script (`npm run figures`), por isso acompanham-no quando os
+  parâmetros mudam.
 - Plano de aceitação: três casos para confirmar no After Effects o que o
   manual novo diz (a composição dentro de outra, a troca da fonte depois
   de voltar a correr o script e a conversão de expressões em keyframes).

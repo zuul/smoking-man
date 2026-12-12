@@ -16,7 +16,8 @@
   "scripts": {
     "check": "node scripts/check.js",
     "build": "node scripts/build.js",
-    "overview": "node scripts/overview.js"
+    "overview": "node scripts/overview.js",
+    "figures": "node scripts/figures.js"
   },
   "engines": {
     "node": ">=22.12"

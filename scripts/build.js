@@ -26,6 +26,7 @@ const { pathToFileURL } = require('url');
 const { marked } = require('marked');
 const puppeteer = require('puppeteer-core');
 const { validate, sceneOf } = require('./lib/ae-sim');
+const { findChrome } = require('./lib/chrome');
 
 const ROOT = path.join(__dirname, '..');
 const PACKAGE_FILES = ['LEIA-ME.pdf', 'pre-visualizacao.html'];
@@ -52,18 +53,6 @@ function parseArgs(argv) {
   }
   if (!args.view) fail('Falta a vista (ex.: right-view).');
   return args;
-}
-
-function findChrome() {
-  if (process.env.CHROME) return process.env.CHROME;
-  const dirs = (process.env.PATH || '').split(path.delimiter);
-  for (const name of ['chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable']) {
-    for (const dir of dirs) {
-      const bin = path.join(dir, name);
-      try { fs.accessSync(bin, fs.constants.X_OK); return bin; } catch { /* seguinte */ }
-    }
-  }
-  throw new Error('Não encontrei o Chromium nem o Chrome: indicar o caminho na variável CHROME.');
 }
 
 async function main() {

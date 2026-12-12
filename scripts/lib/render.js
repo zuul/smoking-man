@@ -2,7 +2,7 @@
 // shape layers que um script cria no After Effects, com os valores e as
 // expressões) como SVG. Partilhado pela pré-visualização de cada vista e pela
 // visualização das quatro: o build embute-o nas páginas, que funcionam sem
-// internet.
+// internet. O figures.js corre-o em Node, para as figuras do manual.
 
 function createPath(points, inTangents, outTangents, isClosed) {
   return { vertices: points, closed: isClosed === undefined ? true : isClosed };

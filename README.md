@@ -77,6 +77,7 @@ npm run check                                   # valida todos os scripts
 npm run build -- right-view                     # gera dist/right-view/
 npm run build -- right-view --destino <pasta>   # e copia o pacote para <pasta>
 npm run overview                                # gera dist/vistas.html: as quatro lado a lado
+npm run figures                                 # gera as figuras do manual «Animar à mão»
 ```
 
 A `vistas.html` mostra as quatro vistas sincronizadas, com as fases do ciclo e

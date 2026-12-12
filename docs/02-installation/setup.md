@@ -97,3 +97,15 @@ tag de versão para o GitHub, pelo workflow
 e o `npm run overview`. Uma vez por repositório: Settings › Pages › Source =
 GitHub Actions e, em Settings › Environments › github-pages, permitir as tags
 `v*`.
+
+### 6. Gerar as figuras do manual «Animar à mão»
+
+```bash
+npm run figures
+```
+
+**Verificação:** uma linha `✔` por figura, em
+`docs/03-manuals/animating-by-hand-screenshots/`. As figuras saem da cena da
+Right view, com as formas e as expressões do script: quando o script muda,
+geram-se outra vez e entram no mesmo commit. Seguro repetir: reescreve as
+figuras.
