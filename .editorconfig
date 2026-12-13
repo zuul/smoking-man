@@ -24,3 +24,11 @@ indent_size = 4
 # Markdown: dois espaços no fim de linha são quebra de linha significativa.
 [*.md]
 trim_trailing_whitespace = false
+
+# Originais de email: guardam-se byte a byte, com CRLF (ver o .gitattributes).
+# Um editor não os deve reformatar ao gravar.
+[*.eml]
+charset = unset
+end_of_line = crlf
+insert_final_newline = unset
+trim_trailing_whitespace = false

@@ -25,6 +25,12 @@
 *.pdf   binary
 *.aep   binary
 
+# ── Originais de email ──────────────────────────────────────────────
+# Um .eml é a prova do que seguiu: guarda-se byte a byte, com os CRLF com
+# que saiu do cliente de email. Sem conversão de fins de linha, ao contrário
+# do resto do repositório.
+*.eml   -text
+
 # ── Estatísticas de linguagem do GitHub ─────────────────────────────
 # Documentação não conta como código.
 docs/**  linguist-documentation
